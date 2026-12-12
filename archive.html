@@ -5033,6 +5033,101 @@ const yoroDB = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
+   /* ═══════════════════════════════
+   YŌRŌ — ESTADOS ADMINISTRATIVOS
+═══════════════════════════════ */
+
+const staffStates = {
+
+    activo: {
+        label: "● ACTIVO",
+        className: "staff-active"
+    },
+
+    ocupado: {
+        label: "● OCUPADO",
+        className: "staff-busy"
+    },
+
+    ausente: {
+        label: "● AUSENTE",
+        className: "staff-away"
+    },
+
+    inactivo: {
+        label: "● INACTIVO",
+        className: "staff-inactive"
+    }
+
+};
+
+
+/* ACTUALIZAR ESTADO INDIVIDUAL */
+
+function updateStaffStatus(admin) {
+
+    const element = document.getElementById(
+        "status-" + admin.id
+    );
+
+    if (!element) return;
+
+    const status = String(admin.status)
+        .trim()
+        .toLowerCase();
+
+    const state = staffStates[status] || {
+        label: "● SIN ESTADO",
+        className: "staff-loading"
+    };
+
+    element.textContent = state.label;
+
+    element.className = state.className;
+
+}
+
+
+/* CONSULTAR BASE DE DATOS */
+
+async function loadStaffStatus() {
+
+    try {
+
+        const { data, error } = await yoroDB
+            .from("staff_status")
+            .select("id, status");
+
+        if (error) throw error;
+
+        data.forEach(updateStaffStatus);
+
+    } catch (error) {
+
+        console.error("YORO:", error.message);
+
+        document.querySelectorAll(
+            '[id^="status-"]'
+        ).forEach(element => {
+
+            element.textContent =
+                "● SIN CONEXIÓN";
+
+            element.className =
+                "staff-loading";
+
+        });
+
+    }
+
+}
+
+
+/* SINCRONIZACIÓN AUTOMÁTICA */
+
+loadStaffStatus();
+
+setInterval(loadStaffStatus, 10000);
 
 /* ABRIR SECCIÓN */
 
