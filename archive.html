@@ -5018,8 +5018,21 @@ box-shadow:
      JAVASCRIPT
 ═══════════════════════════════ -->
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+   
 <script>
+/* CONEXIÓN — YŌRŌ DATABASE */
 
+const SUPABASE_URL =
+    "https://wzhdxfzsgiyxhqshojtj.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_MfKVcVjF6cmiG-l46kAALg_1JVhJ2RT";
+
+const yoroDB = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 /* ABRIR SECCIÓN */
 
