@@ -1332,93 +1332,402 @@ box-shadow:
     gap: 10px;
 }
 
-.member-data-item {
-    padding: 12px 10px;
 
-    border-top: 1px solid rgba(128,96,82,0.25);
+/* ═══════════════════════════════════════
+   INTEGRANTES — DIRECTORIO OFICIAL
+═══════════════════════════════════════ */
 
-    text-align: center;
+.members-archive {
+    max-width: 620px;
+    margin: 20px auto 10px;
+    padding: 24px 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(35,27,25,0.55),
+        rgba(12,9,9,0.82)
+    );
+
+    border: 1px solid rgba(128,96,82,0.4);
 }
 
-.member-data-item span {
-    display: block;
 
-    font-family: 'Noto Serif JP', serif;
-    font-size: 8px;
+/* ENCABEZADO */
+
+.members-header {
+    text-align: center;
+    padding-bottom: 22px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(128,96,82,0.3);
+}
+
+.members-header .symbol {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.members-header h3 {
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: 4px;
+}
+
+.members-header .jp {
+    font-size: 10px;
+    margin: 7px 0 0;
     letter-spacing: 3px;
+    opacity: 0.5;
+}
 
-    opacity: 0.35;
+.members-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a98572;
+    margin-top: 15px;
+}
 
+
+/* BUSCADOR */
+
+.members-search {
+    width: 100%;
+    padding: 12px 14px;
+
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(128,96,82,0.45);
+
+    color: #e8dfd2;
+    font-family: inherit;
+    font-size: 16px;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.members-search:focus {
+    border-color: #a98572;
+}
+
+.members-search::placeholder {
+    color: #887970;
+}
+
+
+/* FILTROS */
+
+.members-filters {
+    display: flex;
+    gap: 6px;
+    margin: 12px 0 18px;
+}
+
+.member-filter {
+    flex: 1;
+    padding: 10px 5px;
+
+    background: transparent;
+    border: 1px solid rgba(128,96,82,0.35);
+
+    color: #a98572;
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.member-filter:hover,
+.member-filter.active {
+    background: rgba(128,96,82,0.18);
+    border-color: #a98572;
+    color: #e8dfd2;
+}
+
+
+/* CONTADOR */
+
+.members-count {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #a98572;
+    margin-bottom: 14px;
+}
+
+
+/* DIRECTORIO */
+
+.members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* FICHA INDIVIDUAL */
+
+.member-entry {
+    border: 1px solid rgba(128,96,82,0.35);
+    background: rgba(15,10,11,0.6);
+    transition: border-color 0.3s ease;
+}
+
+.member-entry:hover,
+.member-entry[open] {
+    border-color: rgba(169,133,114,0.7);
+}
+
+.member-entry summary {
+    list-style: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 12px;
+}
+
+.member-entry summary::-webkit-details-marker {
+    display: none;
+}
+
+.member-entry summary::after {
+    content: "＋";
+    color: #a98572;
+    font-size: 16px;
+    margin-left: auto;
+}
+
+.member-entry[open] summary::after {
+    content: "−";
+}
+
+
+/* FOTOGRAFÍA PRINCIPAL */
+
+.member-avatar {
+    flex: 0 0 65px;
+    width: 65px;
+    height: 85px;
+
+    object-fit: cover;
+    border: 1px solid rgba(128,96,82,0.55);
+
+    background: #211719;
+}
+
+.member-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #806052;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 24px;
+}
+
+
+/* INFORMACIÓN PRINCIPAL */
+
+.member-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.member-name {
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #e8dfd2;
+}
+
+.member-meta {
+    margin-top: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #a98572;
+}
+
+.member-occupation {
+    margin-top: 5px;
+    font-size: 15px;
+    color: #c9b5a5;
+}
+
+.member-registered {
+    margin-top: 7px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #92a68a;
+}
+
+
+/* ARCHIVO DESPLEGABLE */
+
+.member-details {
+    padding: 18px 14px;
+    border-top: 1px solid rgba(128,96,82,0.3);
+    animation: fade 0.35s ease;
+}
+
+.member-details-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a98572;
+    margin-bottom: 18px;
+}
+
+
+/* FACECLAIM */
+
+.member-fc {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.member-fc-photo {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border: 1px solid #806052;
+}
+
+.member-fc-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a98572;
     margin-bottom: 5px;
 }
 
-.member-data-item strong {
-    display: block;
+.member-fc-name {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
 
+
+/* DATOS PERSONALES */
+
+.member-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 10px 0;
+    border-top: 1px solid rgba(128,96,82,0.2);
+}
+
+.member-detail-row span {
+    font-size: 13px;
+    color: #a98572;
+}
+
+.member-detail-row strong {
     font-size: 15px;
     font-weight: 400;
-    letter-spacing: 1px;
-
-    opacity: 0.85;
+    text-align: right;
+    overflow-wrap: anywhere;
 }
 
 
-/* FRASE */
+/* DESCRIPCIÓN */
 
-.member-quote {
-    margin-top: 22px;
-    padding: 20px 15px;
-
-    text-align: center;
-
-    border-top: 1px solid rgba(128,96,82,0.25);
-    border-bottom: 1px solid rgba(128,96,82,0.25);
-}
-
-.member-quote p {
-    margin: 0;
-
-    font-size: 17px;
-    font-style: italic;
-    line-height: 1.6;
-
-    opacity: 0.75;
-}
-
-
-/* ESTADO FINAL */
-
-.member-status {
+.member-description {
     margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(128,96,82,0.3);
+}
 
-    text-align: center;
+.member-description-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a98572;
+    margin-bottom: 8px;
+}
 
-    font-family: 'Noto Serif JP', serif;
-    font-size: 9px;
-    letter-spacing: 3px;
-
-    opacity: 0.4;
+.member-description p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 
-/* CELULAR */
+/* MENSAJES */
+
+.members-message {
+    padding: 25px 10px;
+    text-align: center;
+    font-size: 15px;
+    color: #a98572;
+}
+
+
+/* PIE DEL DIRECTORIO */
+
+.members-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(128,96,82,0.3);
+    text-align: center;
+}
+
+.members-footer .jp {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.members-footer p {
+    font-size: 13px;
+    font-style: italic;
+    color: #a98572;
+    margin: 0;
+}
+
+
+/* ADAPTACIÓN PARA CELULAR */
 
 @media (max-width: 500px) {
 
-    .members-archive {
-        padding: 22px 16px;
+    #integrantes {
+        padding: 20px 5px;
     }
 
-    .member-card {
-        padding: 22px 17px;
+    .members-archive {
+        padding: 20px 12px;
+    }
+
+    .member-entry summary {
+        padding: 10px;
+        gap: 10px;
     }
 
     .member-name {
-        font-size: 25px;
-        letter-spacing: 4px;
+        font-size: 22px;
+    }
+
+    .member-avatar {
+        flex-basis: 55px;
+        width: 55px;
+        height: 73px;
+    }
+
+    .member-filter {
+        font-size: 11px;
+    }
+
+    .member-meta {
+        font-size: 9px;
     }
 
 }
+
 
 /* ═══════════════════════════════════════
    STAFF — ARCHIVO ADMINISTRATIVO
@@ -4319,6 +4628,10 @@ box-shadow:
 
 <!-- INTEGRANTES -->
 
+<!-- ═══════════════════════════════
+     INTEGRANTES — DIRECTORIO
+═══════════════════════════════ -->
+
 <section id="integrantes" class="section">
 
     <div class="members-archive">
@@ -4326,7 +4639,7 @@ box-shadow:
         <div class="members-header">
 
             <div class="symbol">
-                👥
+                🏮
             </div>
 
             <h3>INTEGRANTES</h3>
@@ -4335,92 +4648,89 @@ box-shadow:
                 参加者 — SANKASHA
             </div>
 
+            <div class="members-subtitle">
+                REGISTRO OFICIAL DE YŌRŌ
+            </div>
+
         </div>
 
 
-        <!-- MIEMBRO -->
+        <!-- BUSCADOR -->
 
-        <div class="member-card">
+        <input
+            type="search"
+            id="members-search"
+            class="members-search"
+            placeholder="Buscar personaje..."
+            aria-label="Buscar personaje"
+            autocomplete="off"
+            oninput="renderMembers()"
+        >
 
-            <div class="member-label">
-                MIEMBRO ACTIVO
+
+        <!-- FILTROS -->
+
+        <div class="members-filters">
+
+            <button
+                type="button"
+                class="member-filter active"
+                aria-pressed="true"
+                onclick="filterMembers('todos', this)">
+                TODOS
+            </button>
+
+            <button
+                type="button"
+                class="member-filter"
+                aria-pressed="false"
+                onclick="filterMembers('trabajador', this)">
+                TRABAJADORES
+            </button>
+
+            <button
+                type="button"
+                class="member-filter"
+                aria-pressed="false"
+                onclick="filterMembers('cliente', this)">
+                CLIENTES
+            </button>
+
+        </div>
+
+
+        <!-- CONTADOR -->
+
+        <div
+            id="members-count"
+            class="members-count"
+            aria-live="polite">
+            CONSULTANDO ARCHIVO...
+        </div>
+
+
+        <!-- INTEGRANTES DINÁMICOS -->
+
+        <div id="members-list" class="members-list">
+
+            <div class="members-message">
+                Cargando integrantes...
             </div>
 
+        </div>
 
-            <div class="member-name">
-                SONG MINGI
+
+        <!-- PIE -->
+
+        <div class="members-footer">
+
+            <div class="jp">
+                すべての人に、物語がある。
             </div>
 
-            <div class="member-character">
-                JEFE DE YŌRŌ
-            </div>
-
-
-            <div class="member-line"></div>
-
-
-            <div class="member-data">
-
-                <div class="member-data-item">
-
-                    <span>EDAD</span>
-
-                    <strong>
-                        27 AÑOS
-                    </strong>
-
-                </div>
-
-
-                <div class="member-data-item">
-
-                    <span>ROL EN EL TEAM</span>
-
-                    <strong>
-                        OWNER · JEFE
-                    </strong>
-
-                </div>
-
-
-                <div class="member-data-item">
-
-                    <span>PERSONAJE</span>
-
-                    <strong>
-                        JEFE DE YŌRŌ
-                    </strong>
-
-                </div>
-
-
-                <div class="member-data-item">
-
-                    <span>ORIENTACIÓN</span>
-
-                    <strong>
-                        PANSEXUAL
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="member-quote">
-
-                <p>
-                    «El pasado deja huellas,
-                    pero son los pasos de hoy
-                    los que abren el camino.»
-                </p>
-
-            </div>
-
-
-            <div class="member-status">
-                ACTIVO · YŌRŌ
-            </div>
+            <p>
+                Cada persona tiene una historia.
+            </p>
 
         </div>
 
@@ -4432,7 +4742,7 @@ box-shadow:
     </button>
 
 </section>
- 
+
 
 <!-- STAFF -->
 
@@ -5129,6 +5439,503 @@ loadStaffStatus();
 
 setInterval(loadStaffStatus, 10000);
 
+   
+/* ═══════════════════════════════
+   YŌRŌ — DIRECTORIO DE INTEGRANTES
+═══════════════════════════════ */
+
+let membersData = [];
+let membersFilter = "todos";
+let membersState = "loading";
+
+
+/* CREAR ELEMENTOS DE FORMA SEGURA */
+
+function memberElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
+
+}
+
+
+/* FOTOGRAFÍAS */
+
+function memberPhoto(source, className, alt) {
+
+    const placeholder = memberElement(
+        "div",
+        className + " member-placeholder",
+        "夜"
+    );
+
+    if (!source) return placeholder;
+
+    let url;
+
+    try {
+
+        url = new URL(source, document.baseURI);
+
+        if (url.protocol !== "https:") {
+            return placeholder;
+        }
+
+    } catch {
+        return placeholder;
+    }
+
+    const image = memberElement("img", className);
+
+    image.src = url.href;
+    image.alt = alt;
+    image.loading = "lazy";
+    image.referrerPolicy = "no-referrer";
+
+    image.addEventListener("error", function() {
+
+        image.replaceWith(placeholder);
+
+    }, { once: true });
+
+    return image;
+
+}
+
+
+/* CONSULTAR BASE DE DATOS */
+
+async function loadMembers() {
+
+    membersState = "loading";
+
+    renderMembers();
+
+    try {
+
+        const { data, error } = await yoroDB
+            .from("members")
+            .select(`
+                name,
+                age,
+                faceclaim,
+                fc_photo,
+                role,
+                occupation,
+                orientation,
+                description,
+                photo
+            `)
+            .order("name", { ascending: true });
+
+        if (error) throw error;
+
+        membersData = data || [];
+
+        membersState = "ready";
+
+        renderMembers();
+
+    } catch (error) {
+
+        console.error(
+            "YORO — INTEGRANTES:",
+            error.message
+        );
+
+        membersState = "error";
+
+        renderMembers();
+
+    }
+
+}
+
+
+/* FILTRAR INTEGRANTES */
+
+function filterMembers(role, button) {
+
+    membersFilter = role;
+
+    document.querySelectorAll(
+        ".member-filter"
+    ).forEach(function(item) {
+
+        item.classList.remove("active");
+
+        item.setAttribute("aria-pressed", "false");
+
+    });
+
+    button.classList.add("active");
+
+    button.setAttribute("aria-pressed", "true");
+
+    renderMembers();
+
+}
+
+
+/* NORMALIZAR BÚSQUEDA */
+
+function normalizeMemberText(text) {
+
+    return String(text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+}
+
+
+/* MOSTRAR INTEGRANTES */
+
+function renderMembers() {
+
+    const list = document.getElementById(
+        "members-list"
+    );
+
+    const count = document.getElementById(
+        "members-count"
+    );
+
+    const search = document.getElementById(
+        "members-search"
+    );
+
+    if (!list || !count || !search) return;
+
+    list.replaceChildren();
+
+
+    /* ESTADO DE CARGA */
+
+    if (membersState === "loading") {
+
+        count.textContent = "CONSULTANDO ARCHIVO...";
+
+        list.append(
+            memberElement(
+                "div",
+                "members-message",
+                "Cargando integrantes..."
+            )
+        );
+
+        return;
+
+    }
+
+
+    /* ERROR DE CONEXIÓN */
+
+    if (membersState === "error") {
+
+        count.textContent = "ARCHIVO NO DISPONIBLE";
+
+        list.append(
+            memberElement(
+                "div",
+                "members-message",
+                "No se pudo consultar el registro."
+            )
+        );
+
+        return;
+
+    }
+
+
+    const query = normalizeMemberText(search.value);
+
+    const filtered = membersData.filter(function(member) {
+
+        const matchesRole =
+            membersFilter === "todos" ||
+            member.role === membersFilter;
+
+        const matchesSearch =
+            normalizeMemberText(member.name)
+                .includes(query) ||
+            normalizeMemberText(member.faceclaim)
+                .includes(query);
+
+        return matchesRole && matchesSearch;
+
+    });
+
+
+    /* CONTADOR */
+
+    const total = String(filtered.length)
+        .padStart(2, "0");
+
+    count.textContent =
+        total + " · " +
+        (filtered.length === 1
+            ? "PERSONAJE REGISTRADO"
+            : "PERSONAJES REGISTRADOS");
+
+
+    /* SIN RESULTADOS */
+
+    if (filtered.length === 0) {
+
+        list.append(
+            memberElement(
+                "div",
+                "members-message",
+                "No se encontraron integrantes."
+            )
+        );
+
+        return;
+
+    }
+
+
+    /* GENERAR FICHAS */
+
+    filtered.forEach(function(member) {
+
+        list.append(createMemberCard(member));
+
+    });
+
+}
+
+
+/* CREAR FICHA INDIVIDUAL */
+
+function createMemberCard(member) {
+
+    const card = memberElement(
+        "details",
+        "member-entry"
+    );
+
+    const summary = memberElement("summary");
+
+    const role =
+        member.role === "trabajador"
+            ? "Trabajador"
+            : "Cliente";
+
+
+    /* FOTO PRINCIPAL */
+
+    summary.append(
+        memberPhoto(
+            member.photo || member.fc_photo,
+            "member-avatar",
+            "Perfil de " + member.name
+        )
+    );
+
+
+    /* INFORMACIÓN VISIBLE */
+
+    const info = memberElement(
+        "div",
+        "member-info"
+    );
+
+    info.append(
+        memberElement(
+            "div",
+            "member-name",
+            member.name
+        ),
+
+        memberElement(
+            "div",
+            "member-meta",
+            member.age + " AÑOS · " +
+            role.toUpperCase()
+        )
+    );
+
+    if (member.occupation) {
+
+        info.append(
+            memberElement(
+                "div",
+                "member-occupation",
+                member.occupation
+            )
+        );
+
+    }
+
+    info.append(
+        memberElement(
+            "div",
+            "member-registered",
+            "● REGISTRADO"
+        )
+    );
+
+    summary.append(info);
+
+    card.append(summary);
+
+
+    /* INFORMACIÓN DESPLEGABLE */
+
+    const details = memberElement(
+        "div",
+        "member-details"
+    );
+
+    details.append(
+        memberElement(
+            "div",
+            "member-details-title",
+            "個人記録 — ARCHIVO PERSONAL"
+        )
+    );
+
+
+    /* FACECLAIM */
+
+    if (member.faceclaim || member.fc_photo) {
+
+        const fc = memberElement(
+            "div",
+            "member-fc"
+        );
+
+        fc.append(
+            memberPhoto(
+                member.fc_photo || member.photo,
+                "member-fc-photo",
+                "Faceclaim de " + member.name
+            )
+        );
+
+        const fcInfo = memberElement("div");
+
+        fcInfo.append(
+            memberElement(
+                "div",
+                "member-fc-label",
+                "FACECLAIM"
+            ),
+
+            memberElement(
+                "div",
+                "member-fc-name",
+                member.faceclaim || "No especificado"
+            )
+        );
+
+        fc.append(fcInfo);
+
+        details.append(fc);
+
+    }
+
+
+    /* DATOS */
+
+    const fields = [
+        ["Orientación", member.orientation],
+        ["Rol", role],
+        ["Ocupación", member.occupation]
+    ];
+
+    fields.forEach(function(field) {
+
+        const row = memberElement(
+            "div",
+            "member-detail-row"
+        );
+
+        row.append(
+            memberElement(
+                "span",
+                "",
+                field[0]
+            ),
+
+            memberElement(
+                "strong",
+                "",
+                field[1] || "No especificado"
+            )
+        );
+
+        details.append(row);
+
+    });
+
+
+    /* DESCRIPCIÓN OPCIONAL */
+
+    if (member.description &&
+        member.description.trim()) {
+
+        const description = memberElement(
+            "div",
+            "member-description"
+        );
+
+        description.append(
+            memberElement(
+                "div",
+                "member-description-label",
+                "DESCRIPCIÓN"
+            ),
+
+            memberElement(
+                "p",
+                "",
+                member.description
+            )
+        );
+
+        details.append(description);
+
+    }
+
+    card.append(details);
+
+
+    /* ABRIR UNA SOLA FICHA A LA VEZ */
+
+    card.addEventListener("toggle", function() {
+
+        if (!card.open) return;
+
+        document.querySelectorAll(
+            ".member-entry[open]"
+        ).forEach(function(other) {
+
+            if (other !== card) {
+                other.open = false;
+            }
+
+        });
+
+    });
+
+    return card;
+
+}
+
+
 /* ABRIR SECCIÓN */
 
 function openSection(id) {
@@ -5136,21 +5943,24 @@ function openSection(id) {
     const sections =
         document.querySelectorAll(".section");
 
-
     sections.forEach(function(section) {
 
         section.classList.remove("active");
 
     });
 
-
     const selected =
         document.getElementById(id);
-
 
     if (selected) {
 
         selected.classList.add("active");
+
+        if (id === "integrantes") {
+
+            loadMembers();
+
+        }
 
         selected.scrollIntoView({
 
@@ -5162,8 +5972,7 @@ function openSection(id) {
 
     }
 
-}
-
+         }
 
 /* CERRAR SECCIÓN */
 
