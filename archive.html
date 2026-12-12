@@ -2187,6 +2187,165 @@ box-shadow:
 
 }
 }
+/* ═══════════════════════════════
+   STAFF — FICHAS ADMINISTRATIVAS
+═══════════════════════════════ */
+
+.staff-profile {
+    background: rgba(20, 12, 13, 0.65);
+    border: 1px solid rgba(128, 96, 82, 0.45);
+    padding: 16px;
+    margin: 18px 0;
+    text-align: left;
+}
+
+.staff-profile-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.staff-profile-photo {
+    flex: 0 0 32%;
+    max-width: 135px;
+    min-width: 75px;
+    cursor: pointer;
+    text-align: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.staff-profile-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 1px solid #806052;
+    filter: brightness(0.85);
+    transition: 0.4s ease;
+}
+
+.staff-profile-photo:hover img {
+    filter: brightness(1);
+}
+
+.staff-photo-hint {
+    display: block;
+    margin-top: 6px;
+    color: #a98572;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.staff-profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.staff-profile-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #e8dfd2;
+    line-height: 1.2;
+}
+
+.staff-profile-age {
+    font-size: 14px;
+    color: #a98572;
+}
+
+.staff-profile-fc {
+    font-size: 13px;
+    color: #b9a89a;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.staff-profile-line {
+    width: 35px;
+    height: 1px;
+    background: #806052;
+    margin: 12px 0;
+}
+
+.staff-profile-role {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #e8dfd2;
+}
+
+.staff-profile-contact {
+    font-size: 12px;
+    color: #a98572;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.staff-profile-description {
+    margin-top: 18px;
+    padding: 15px 0 5px;
+    border-top: 1px solid rgba(128, 96, 82, 0.35);
+    color: #b9a89a;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.staff-profile-description[hidden] {
+    display: none;
+}
+
+.staff-description-label {
+    color: #a98572;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.staff-profile-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(128, 96, 82, 0.35);
+    margin-top: 15px;
+    padding-top: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a98572;
+}
+
+.staff-active {
+    color: #92a68a;
+}
+
+@media (max-width: 480px) {
+
+    .staff-profile {
+        padding: 12px;
+    }
+
+    .staff-profile-main {
+        gap: 12px;
+    }
+
+    .staff-profile-name {
+        font-size: 23px;
+    }
+
+    .staff-profile-age {
+        font-size: 12px;
+    }
+
+    .staff-profile-fc {
+        font-size: 12px;
+    }
+
+    .staff-profile-contact {
+        font-size: 11px;
+    }
+
+}
 </style>
 
 </head>
@@ -4275,200 +4434,224 @@ box-shadow:
         </div>
 
 
-        <!-- ADMINISTRADOR PRINCIPAL -->
-
-        <div class="staff-member">
-
-            <div class="staff-member-label">
-                ADMINISTRADOR PRINCIPAL
-            </div>
-
-
-            <div class="staff-member-name">
-                SONG MINGI
-            </div>
-
-            <div class="staff-member-title">
-                OWNER · JEFE DE YŌRŌ
-            </div>
-
-
-            <div class="staff-member-line"></div>
-
-
-            <div class="staff-data">
-
-                <div class="staff-data-item">
-
-                    <span>EDAD</span>
-
-                    <strong>
-                        27 AÑOS
-                    </strong>
-
-                </div>
-
-
-                <div class="staff-data-item">
-
-                    <span>ROL</span>
-
-                    <strong>
-                        OWNER
-                    </strong>
-
-                </div>
-
-
-                <div class="staff-data-item">
-
-                    <span>PERSONAJE</span>
-
-                    <strong>
-                        JEFE DE YŌRŌ
-                    </strong>
-
-                </div>
-
-
-                <div class="staff-data-item">
-
-                    <span>ORIENTACIÓN</span>
-
-                    <strong>
-                        PANSEXUAL
-                    </strong>
-
-                </div>
-
-            </div>
-
-
-            <div class="staff-description">
-
-                <p>
-                    Este edificio pasó de generación en generación,
-                    siempre cambiando de manos y acumulando historias.
-                    Ahora, bajo su gestión, Mingi pretende devolverle
-                    a YŌRŌ el brillo que alguna vez tuvo.
-                </p>
-
-            </div>
-
-
-            <div class="staff-quote">
-
-                <p>
-                    «El pasado deja huellas,
-                    pero son los pasos de hoy
-                    los que abren el camino.»
-                </p>
-
-            </div>
-
-
-            <div class="staff-status">
-                主人 — SHUJIN · DUEÑO DE LA CASA
-            </div>
-
-        </div>
-<!-- ═══════════════════════════════
-     ADMINISTRACIÓN — STELLA
+   <!-- ═══════════════════════════════
+    SOWNER — MINGI
 ═══════════════════════════════ -->
 
-<div class="staff-member">
+<div class="staff-profile">
 
-    <div class="staff-member-label">
-        ADMINISTRACIÓN · 01
-    </div>
+    <div class="staff-profile-main">
 
-    <div class="staff-member-name">
-        STELLA
-    </div>
+        <button class="staff-profile-photo"
+                type="button"
+                aria-expanded="false"
+                aria-controls="staff-mingi-description"
+                onclick="toggleStaffProfile(this)">
 
-    <div class="staff-member-title">
-        ADMIN · YŌRŌ
-    </div>
+            <img src="images/mingi.jpg"
+                 alt="Perfil de Mingi">
 
-    <div class="staff-member-line"></div>
+            <span class="staff-photo-hint">
+                ＋ PERFIL
+            </span>
 
-    <div class="staff-data">
+        </button>
 
-        <div class="staff-data-item">
+        <div class="staff-profile-info">
 
-            <span>FACE CLAIM</span>
+            <div class="staff-profile-name">
+                Mingi
+                <span class="staff-profile-age">
+                     27 y/o
+                </span>
+            </div>
 
-            <strong>
-                KIM DAHYUN
-            </strong>
+            <div class="staff-profile-fc">
+                 Song Mingi · ATEEZ
+            </div>
+
+            <div class="staff-profile-line"></div>
+
+            <div class="staff-profile-role">
+                OWNER
+            </div>
+
+            <div class="staff-profile-contact">
+                Contacto: Pendiente
+            </div>
 
         </div>
 
-        <div class="staff-data-item">
+    </div>
 
-            <span>ROL</span>
+    <div class="staff-profile-description"
+         id="staff-mingi-description" hidden>
 
-            <strong>
-                ADMINISTRACIÓN
-            </strong>
-
+        <div class="staff-description-label">
+            個人記録 — PERFIL PERSONAL
         </div>
+
+        Propietario y heredero de YŌRŌ.
+        Responsable de la dirección general,
+        la organización y el funcionamiento
+        de la casa.
 
     </div>
 
-    <div class="staff-status">
-        管理者 — KANRISHA · ACTIVO
+    <div class="staff-profile-status">
+
+        <span>ESTADO</span>
+
+        <span class="staff-active">
+            ● ACTIVO
+        </span>
+
     </div>
 
 </div>
 
 
 <!-- ═══════════════════════════════
-     ADMINISTRACIÓN — KARINA
+    Admin — STELLA
 ═══════════════════════════════ -->
 
-<div class="staff-member">
+<div class="staff-profile">
 
-    <div class="staff-member-label">
-        ADMINISTRACIÓN · 02
-    </div>
+    <div class="staff-profile-main">
 
-    <div class="staff-member-name">
-        KARINA
-    </div>
+        <button class="staff-profile-photo"
+                type="button"
+                aria-expanded="false"
+                aria-controls="staff-stella-description"
+                onclick="toggleStaffProfile(this)">
 
-    <div class="staff-member-title">
-        ADMIN · YŌRŌ
-    </div>
+            <img src="images/stella.jpg"
+                 alt="Perfil de Stella">
 
-    <div class="staff-member-line"></div>
+            <span class="staff-photo-hint">
+                ＋ PERFIL
+            </span>
 
-    <div class="staff-data">
+        </button>
 
-        <div class="staff-data-item">
+        <div class="staff-profile-info">
 
-            <span>FACE CLAIM</span>
+            <div class="staff-profile-name">
+                Stella
+            </div>
+                            <span class="staff-profile-age">
+                     19 y/o
+                </span>
+            <div class="staff-profile-fc">
+                 Kim Dahyun · HEARTS2HEARTS
+            </div>
 
-            <strong>
-                YOO JIMIN
-            </strong>
+            <div class="staff-profile-line"></div>
 
-        </div>
-
-        <div class="staff-data-item">
-
-            <span>ROL</span>
-
-            <strong>
+            <div class="staff-profile-role">
                 ADMINISTRACIÓN
-            </strong>
+            </div>
+
+            <div class="staff-profile-contact">
+                Contacto: Pendiente
+            </div>
 
         </div>
 
     </div>
 
-    <div class="staff-status">
-        管理者 — KANRISHA · ACTIVO
+    <div class="staff-profile-description"
+         id="staff-stella-description" hidden>
+
+        <div class="staff-description-label">
+            個人記録 — PERFIL PERSONAL
+        </div>
+
+        Descripción pendiente.
+
+    </div>
+
+    <div class="staff-profile-status">
+
+        <span>ESTADO</span>
+
+        <span class="staff-active">
+            ● ACTIVO
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════
+     Admin — KARINA
+═══════════════════════════════ -->
+
+<div class="staff-profile">
+
+    <div class="staff-profile-main">
+
+        <button class="staff-profile-photo"
+                type="button"
+                aria-expanded="false"
+                aria-controls="staff-karina-description"
+                onclick="toggleStaffProfile(this)">
+
+            <img src="images/karina.jpg"
+                 alt="Perfil de Karina">
+
+            <span class="staff-photo-hint">
+                ＋ PERFIL
+            </span>
+
+        </button>
+
+        <div class="staff-profile-info">
+
+            <div class="staff-profile-name">
+                Karina
+            </div>
+              <span class="staff-profile-age">
+                     26 y/o
+                </span>
+            <div class="staff-profile-fc">
+                Yoo Jimin · AESPA
+            </div>
+
+            <div class="staff-profile-line"></div>
+
+            <div class="staff-profile-role">
+                ADMINISTRACIÓN
+            </div>
+
+            <div class="staff-profile-contact">
+                Contacto: Pendiente
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="staff-profile-description"
+         id="staff-karina-description" hidden>
+
+        <div class="staff-description-label">
+            個人記録 — PERFIL PERSONAL
+        </div>
+
+        Descripción pendiente.
+
+    </div>
+
+    <div class="staff-profile-status">
+
+        <span>ESTADO</span>
+
+        <span class="staff-active">
+            ● ACTIVO
+        </span>
+
     </div>
 
 </div>
@@ -4879,7 +5062,34 @@ function closeSections() {
 
 }
 
+/* STAFF — ABRIR PERFIL PERSONAL */
 
+function toggleStaffProfile(button) {
+
+    const description = document.getElementById(
+        button.getAttribute("aria-controls")
+    );
+
+    const hint = button.querySelector(
+        ".staff-photo-hint"
+    );
+
+    if (!description) return;
+
+    const isOpen = !description.hidden;
+
+    description.hidden = isOpen;
+
+    button.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+    );
+
+    hint.textContent = isOpen
+        ? "＋ PERFIL"
+        : "− CERRAR";
+
+}
 </script>
 
 
