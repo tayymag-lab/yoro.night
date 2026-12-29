@@ -5,20 +5,18 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    const db = [
-        window.supabaseClient,
-        window.shinbunSupabase,
-        window.sb,
-        window.supabase
-    ].find(client =>
-        client &&
-        typeof client.from === "function" &&
-        client.auth
-    ) || (
-        typeof supabaseClient !== "undefined"
-            ? supabaseClient
-            : null
-    );
+   const db = [
+    typeof yoroDB !== "undefined" ? yoroDB : null,
+    window.yoroDB,
+    typeof supabaseClient !== "undefined" ? supabaseClient : null,
+    window.supabaseClient,
+    window.shinbunSupabase,
+    window.sb
+].find(client =>
+    client &&
+    typeof client.from === "function" &&
+    client.auth
+);
 
     const $ = id => document.getElementById(id);
 
