@@ -1,6 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -15,9 +17,11 @@
 
 :root{
     --bg:#0b0a0b;
+    --panel:#100e10;
     --text:#e8e0d4;
     --muted:#938b83;
     --line:#454046;
+    --red:#7d2029;
     --red-light:#a6424b;
     --gold:#b59a68;
 }
@@ -28,13 +32,17 @@
     padding:0;
 }
 
+[hidden]{
+    display:none !important;
+}
+
 html{
     scroll-behavior:smooth;
 }
 
 body{
     background:
-        radial-gradient(circle at top, rgba(125,32,41,.12), transparent 35%),
+        radial-gradient(circle at top,rgba(125,32,41,.12),transparent 35%),
         var(--bg);
     color:var(--text);
     font-family:"Cormorant Garamond",serif;
@@ -62,15 +70,16 @@ header{
     margin:auto;
     display:flex;
     justify-content:space-between;
+    align-items:center;
+    gap:12px;
     font-family:"Noto Serif JP",serif;
-    font-size:.7rem;
+    font-size:.65rem;
     letter-spacing:2px;
 }
 
 .header-top a{
     color:var(--muted);
     text-decoration:none;
-    transition:.3s;
 }
 
 .header-top a:hover{
@@ -108,7 +117,7 @@ main{
 
 .page-heading{
     text-align:center;
-    margin-bottom:45px;
+    margin-bottom:40px;
 }
 
 .page-heading .jp{
@@ -129,6 +138,51 @@ main{
     letter-spacing:2px;
 }
 
+.ornament{
+    color:var(--gold);
+    text-align:center;
+    margin:22px 0;
+    font-size:.7rem;
+}
+
+/* FILTROS */
+
+.archive-controls{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.archive-controls input,
+.archive-controls select{
+    width:100%;
+    min-width:0;
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--text);
+    padding:13px 12px;
+    border-radius:0;
+    font-family:"Cormorant Garamond",serif;
+    font-size:1.05rem;
+    color-scheme:dark;
+}
+
+.archive-controls input:focus,
+.archive-controls select:focus{
+    outline:1px solid var(--gold);
+}
+
+.archive-count{
+    color:var(--muted);
+    font-family:"Noto Serif JP",serif;
+    font-size:.65rem;
+    letter-spacing:2px;
+    margin-bottom:35px;
+}
+
+/* ARCHIVO */
+
 .year{
     margin-bottom:45px;
 }
@@ -141,7 +195,7 @@ main{
     font-family:"Noto Serif JP",serif;
     color:var(--gold);
     font-size:.8rem;
-    letter-spacing:4px;
+    letter-spacing:3px;
 }
 
 .year-title::after{
@@ -153,69 +207,97 @@ main{
 
 .edition{
     display:grid;
-    grid-template-columns:130px 1fr auto;
-    gap:25px;
+    grid-template-columns:1fr auto;
+    gap:22px;
     align-items:center;
     border-bottom:1px solid var(--line);
     padding:25px 5px;
-    transition:.3s;
 }
 
-.edition:first-of-type{
-    border-top:1px solid var(--line);
+.edition.has-image{
+    grid-template-columns:125px 1fr auto;
 }
 
 .edition:hover{
     background:rgba(255,255,255,.015);
 }
 
+.edition-image{
+    width:125px;
+    height:155px;
+    object-fit:cover;
+    border:1px solid var(--line);
+}
+
 .edition-number{
     font-family:"Noto Serif JP",serif;
     color:var(--red-light);
-    font-size:.75rem;
+    font-size:.65rem;
     letter-spacing:2px;
+    margin-bottom:10px;
 }
 
 .edition-info h2{
     font-family:"Playfair Display",serif;
     font-size:1.55rem;
-    margin-bottom:5px;
+    margin-bottom:8px;
+    overflow-wrap:anywhere;
 }
 
 .edition-info p{
     color:var(--muted);
-    font-size:.95rem;
+    font-size:1.05rem;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+.edition-author{
+    margin-top:10px;
+    color:var(--gold) !important;
+    font-size:.85rem !important;
 }
 
 .edition-date{
-    color:#756e68;
-    font-size:.8rem;
-    letter-spacing:2px;
+    color:var(--muted);
+    font-size:.85rem;
+    letter-spacing:1px;
+    margin-bottom:12px;
 }
 
-.read{
+.archive-status{
+    color:var(--gold);
+    font-size:.7rem;
+    letter-spacing:2px;
+    margin-top:8px;
+}
+
+.read,
+.btn{
     display:inline-block;
+    background:transparent;
     border:1px solid var(--line);
-    padding:9px 16px;
+    padding:12px 18px;
     color:var(--text);
     text-decoration:none;
     font-family:"Noto Serif JP",serif;
     font-size:.65rem;
     letter-spacing:2px;
+    cursor:pointer;
     transition:.3s;
 }
 
-.read:hover{
+.read:hover,
+.btn:hover{
     border-color:var(--gold);
     color:var(--gold);
 }
 
 .empty{
     text-align:center;
-    padding:35px 20px;
+    padding:40px 20px;
     border:1px dashed var(--line);
     color:var(--muted);
-    font-size:.95rem;
+    font-size:1.05rem;
     line-height:1.6;
 }
 
@@ -224,28 +306,89 @@ main{
     margin-top:55px;
 }
 
-.btn{
-    display:inline-block;
-    border:1px solid var(--line);
-    padding:12px 25px;
+/* LECTOR DE ARTÍCULOS */
+
+.news-modal{
+    width:min(760px,92vw);
+    max-height:88vh;
+    margin:auto;
+    padding:35px;
+    background:var(--panel);
     color:var(--text);
-    text-decoration:none;
+    border:1px solid var(--gold);
+    overflow:auto;
+}
+
+.news-modal::backdrop{
+    background:rgba(0,0,0,.85);
+    backdrop-filter:blur(5px);
+}
+
+.modal-close{
+    display:block;
+    margin-left:auto;
+    margin-bottom:25px;
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--gold);
+    padding:8px 13px;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+.modal-category{
+    color:var(--red-light);
     font-family:"Noto Serif JP",serif;
     font-size:.7rem;
     letter-spacing:2px;
-    transition:.3s;
 }
 
-.btn:hover{
-    color:var(--gold);
-    border-color:var(--gold);
+.news-modal h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(1.8rem,5vw,3rem);
+    margin:18px 0;
+    overflow-wrap:anywhere;
 }
+
+.modal-date{
+    color:var(--gold);
+    font-size:.9rem;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--line);
+}
+
+.modal-image{
+    width:100%;
+    max-height:450px;
+    object-fit:contain;
+    margin-top:25px;
+    background:var(--bg);
+}
+
+.modal-body{
+    font-size:1.2rem;
+    line-height:1.8;
+    padding-top:25px;
+    overflow-wrap:anywhere;
+}
+
+.modal-body p{
+    margin-bottom:20px;
+    white-space:pre-wrap;
+}
+
+.modal-subtitle{
+    font-style:italic;
+    color:var(--muted);
+}
+
+/* PIE DE PÁGINA */
 
 footer{
     border-top:1px solid var(--line);
     text-align:center;
     padding:35px 20px;
-    color:#716a64;
+    color:var(--muted);
 }
 
 footer .jp{
@@ -259,7 +402,14 @@ footer p{
     letter-spacing:2px;
 }
 
+/* CELULARES */
+
 @media(max-width:650px){
+
+    .header-top{
+        font-size:.55rem;
+        letter-spacing:1px;
+    }
 
     .logo .jp{
         font-size:3rem;
@@ -271,18 +421,42 @@ footer p{
         letter-spacing:6px;
     }
 
+    .archive-controls{
+        grid-template-columns:1fr 1fr;
+    }
+
+    #archiveSearch{
+        grid-column:1/-1;
+    }
+
     .edition{
         grid-template-columns:1fr;
-        gap:8px;
-        padding:25px 5px;
+        gap:12px;
     }
 
-    .edition-date{
-        margin-bottom:10px;
+    .edition.has-image{
+        grid-template-columns:85px 1fr;
     }
 
-    .read{
-        width:max-content;
+    .edition.has-image .edition-action{
+        grid-column:1/-1;
+    }
+
+    .edition-image{
+        width:85px;
+        height:115px;
+    }
+
+    .edition-info h2{
+        font-size:1.3rem;
+    }
+
+    .news-modal{
+        padding:22px;
+    }
+
+    .modal-body{
+        font-size:1.1rem;
     }
 
 }
@@ -292,163 +466,162 @@ footer p{
 
 <body>
 
-
 <header>
 
     <div class="header-top">
 
-        <!-- CORREGIDO: vuelve al portal principal -->
         <a href="../../index.html">
             ← YŌRŌ
         </a>
 
-        <span>
-            PRIVATE ARCHIVE
-        </span>
+        <span>SHINBUN ARCHIVE</span>
 
-        <!-- MISMA CARPETA -->
-        <a href="index.html">
+        <a href="./index.html">
             SHINBUN →
         </a>
 
     </div>
 
-
     <div class="logo">
 
-        <div class="jp">
-            夜報
-        </div>
+        <div class="jp">夜報</div>
 
-        <div class="name">
-            YŌRŌ SHINBUN
-        </div>
+        <div class="name">YŌRŌ SHINBUN</div>
 
-        <div class="sub">
-            ARCHIVO DE LA NOCHE
-        </div>
+        <div class="sub">ARCHIVO DE LA NOCHE</div>
 
     </div>
 
 </header>
 
-
 <main>
-
 
     <section class="page-heading">
 
-        <div class="jp">
-            記録 · ARCHIVE
-        </div>
+        <div class="jp">記録 · ARCHIVE</div>
 
-        <h1>
-            Archivo
-        </h1>
+        <h1>Archivo</h1>
 
-        <p>
-            TODAS LAS EDICIONES DE YŌRŌ SHINBUN
-        </p>
+        <p>LA MEMORIA ESCRITA DE YŌRŌ</p>
+
+        <div class="ornament">◆</div>
 
     </section>
 
+    <section class="archive-controls">
 
-    <!-- SEPTIEMBRE 2026 -->
+        <input
+            type="search"
+            id="archiveSearch"
+            aria-label="Buscar publicaciones"
+            placeholder="Buscar en el archivo..."
+        >
 
-    <section class="year">
+        <select
+            id="archiveCategory"
+            aria-label="Filtrar por categoría"
+        >
 
-        <div class="year-title">
-            2026 · SEPTIEMBRE
-        </div>
+            <option value="all">Todas las categorías</option>
+            <option value="noticias">Noticias</option>
+            <option value="personajes">Personajes</option>
+            <option value="agenda">Agenda</option>
+            <option value="avisos">Avisos</option>
+            <option value="rumores">Rumores</option>
 
+        </select>
 
-        <article class="edition">
+        <select
+            id="archiveYear"
+            aria-label="Filtrar por año"
+        >
 
-            <div class="edition-number">
-                Nº 001
-            </div>
+            <option value="all">Todos los años</option>
 
-            <div class="edition-info">
-
-                <h2>
-                    La noche comienza
-                </h2>
-
-                <p>
-                    Primera edición del boletín interno de YŌRŌ.
-                </p>
-
-            </div>
-
-            <div>
-
-                <div class="edition-date">
-                    22 · 09 · 2026
-                </div>
-
-                <br>
-
-                <!-- MISMA CARPETA -->
-                <a href="index.html" class="read">
-                    LEER
-                </a>
-
-            </div>
-
-        </article>
+        </select>
 
     </section>
 
+    <p
+        id="archiveCount"
+        class="archive-count"
+        aria-live="polite"
+    ></p>
 
-    <!-- FUTURAS EDICIONES -->
-
-    <section class="year">
-
-        <div class="year-title">
-            PRÓXIMAMENTE
-        </div>
+    <div id="archiveList">
 
         <div class="empty">
-
-            Las próximas ediciones de
-            <strong>YŌRŌ SHINBUN</strong>
-            aparecerán aquí.
-
-            <br><br>
-
-            Cada edición permanecerá registrada
-            como parte del archivo histórico de YŌRŌ.
-
+            Consultando los registros de la noche...
         </div>
 
-    </section>
-
+    </div>
 
     <div class="navigation">
 
-        <!-- MISMA CARPETA -->
-        <a href="index.html" class="btn">
+        <a href="./index.html" class="btn">
             「 SHINBUN 」 EDICIÓN ACTUAL
         </a>
 
     </div>
 
-
 </main>
 
+<!-- LECTOR DE PUBLICACIONES -->
+
+<dialog
+    id="archiveModal"
+    class="news-modal"
+    aria-labelledby="modalTitle"
+>
+
+    <button
+        id="closeArchiveModal"
+        class="modal-close"
+        type="button"
+        aria-label="Cerrar publicación"
+    >✕</button>
+
+    <div
+        id="modalCategory"
+        class="modal-category"
+    ></div>
+
+    <h2 id="modalTitle"></h2>
+
+    <div
+        id="modalDate"
+        class="modal-date"
+    ></div>
+
+    <img
+        id="modalImage"
+        class="modal-image"
+        alt=""
+        hidden
+    >
+
+    <div
+        id="modalBody"
+        class="modal-body"
+    ></div>
+
+</dialog>
 
 <footer>
 
-    <div class="jp">
-        夜路 · YŌRŌ
-    </div>
+    <div class="jp">夜路 · YŌRŌ</div>
 
-    <p>
-        PRIVATE SHINBUN ARCHIVE · 2026
-    </p>
+    <p>SHINBUN ARCHIVE · 記録</p>
+
+    <p>LA NOCHE CONSERVA SU MEMORIA.</p>
 
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="./supabase.js?v=3"></script>
+
+<script src="./archivo.js?v=1"></script>
 
 </body>
 </html>
