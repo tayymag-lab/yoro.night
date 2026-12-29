@@ -1676,6 +1676,365 @@ button.news-read{
     scroll-margin-top:25px;
 }
     
+/* ═══════════════════════════════════════
+   YŌRŌ SHINBUN — 写真
+   FOTOGRAFÍAS EDITORIALES
+   ═══════════════════════════════════════ */
+
+.shinbun-photo{
+
+    position:relative;
+
+    overflow:hidden;
+
+    margin:0;
+
+    background:#080708;
+
+}
+
+.shinbun-photo img{
+
+    display:block;
+
+    width:100%;
+
+    height:100%;
+
+}
+
+
+/* ═══════════════════════════════════════
+   FOTOGRAFÍA DE PORTADA
+   ═══════════════════════════════════════ */
+
+.featured-news.has-image{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+    justify-content:flex-start;
+
+    min-height:0;
+
+}
+
+.featured-news-image{
+
+    width:100%;
+
+    aspect-ratio:16/8;
+
+    border-bottom:1px solid var(--line);
+
+}
+
+.featured-news-image img{
+
+    object-fit:cover;
+
+    object-position:center;
+
+    filter:brightness(.85) saturate(.85);
+
+    transition:
+
+        filter .5s ease,
+
+        transform .7s ease;
+
+}
+
+.featured-news-image::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+
+            to top,
+
+            rgba(11,10,11,.55),
+
+            transparent 45%
+
+        );
+
+}
+
+.featured-news.has-image:hover
+.featured-news-image img{
+
+    filter:brightness(.98) saturate(.95);
+
+    transform:scale(1.025);
+
+}
+
+.featured-news.has-image
+.featured-news-inner{
+
+    padding:48px 55px 50px;
+
+}
+
+.featured-news.has-image h1{
+
+    font-size:clamp(2.4rem,6vw,4.8rem);
+
+    line-height:1.02;
+
+}
+
+.featured-news.has-image
+.featured-news-corner.top-left,
+
+.featured-news.has-image
+.featured-news-corner.top-right{
+
+    color:var(--text);
+
+    text-shadow:0 1px 8px #000;
+
+}
+
+
+/* ═══════════════════════════════════════
+   FOTOGRAFÍAS DE NOTICIAS SECUNDARIAS
+   ═══════════════════════════════════════ */
+
+.recent-news-image{
+
+    width:100%;
+
+    aspect-ratio:16/10;
+
+    margin-top:20px;
+
+    border:1px solid var(--line);
+
+}
+
+.recent-news-image img{
+
+    object-fit:cover;
+
+    object-position:center;
+
+    filter:brightness(.88) saturate(.85);
+
+    transition:
+
+        filter .4s ease,
+
+        transform .6s ease;
+
+}
+
+.recent-news-card:hover
+.recent-news-image img{
+
+    filter:brightness(1) saturate(.95);
+
+    transform:scale(1.035);
+
+}
+
+.recent-news-card.has-image
+.recent-news-content{
+
+    padding-top:22px;
+
+}
+
+.recent-news-card.has-image{
+
+    min-height:390px;
+
+}
+
+
+/* ═══════════════════════════════════════
+   FOTOGRAFÍA EN PUBLICACIÓN COMPLETA
+   ═══════════════════════════════════════ */
+
+.news-modal-lead{
+
+    color:var(--gold);
+
+    font-size:1.2rem;
+
+    font-style:italic;
+
+    line-height:1.6;
+
+}
+
+.news-modal-image{
+
+    width:100%;
+
+    margin:28px 0 32px;
+
+    padding:8px;
+
+    border:1px solid var(--line);
+
+    background:#080708;
+
+}
+
+.news-modal-image img{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+    max-height:650px;
+
+    object-fit:contain;
+
+}
+
+.news-modal-image::after{
+
+    content:"写真 · YŌRŌ SHINBUN";
+
+    display:block;
+
+    padding:12px 5px 5px;
+
+    color:var(--muted);
+
+    font-family:"Noto Serif JP",serif;
+
+    font-size:.48rem;
+
+    letter-spacing:2px;
+
+    text-align:center;
+
+}
+
+
+/* ═══════════════════════════════════════
+   ADAPTACIÓN PARA CELULARES
+   ═══════════════════════════════════════ */
+
+@media(max-width:700px){
+
+    .featured-news-image{
+
+        aspect-ratio:16/10;
+
+    }
+
+    .featured-news.has-image
+    .featured-news-inner{
+
+        padding:35px 20px 40px;
+
+    }
+
+    .featured-news.has-image h1{
+
+        font-size:clamp(1.9rem,8vw,3rem);
+
+        line-height:1.05;
+
+        letter-spacing:1px;
+
+    }
+
+    .recent-news-card.has-image{
+
+        min-height:0;
+
+    }
+
+    .recent-news-image{
+
+        aspect-ratio:16/9;
+
+        margin-top:17px;
+
+    }
+
+    .recent-news-card.has-image
+    .recent-news-content{
+
+        padding-top:20px;
+
+    }
+
+    .news-modal-image{
+
+        margin:22px 0 25px;
+
+        padding:5px;
+
+    }
+
+    .news-modal-image img{
+
+        max-height:450px;
+
+    }
+
+    .news-modal-lead{
+
+        font-size:1.12rem;
+
+    }
+
+    .news-modal-image::after{
+
+        font-size:.4rem;
+
+        letter-spacing:1.5px;
+
+    }
+
+}
+
+
+/* ═══════════════════════════════════════
+   ACCESIBILIDAD
+   ═══════════════════════════════════════ */
+
+@media(prefers-reduced-motion:reduce){
+
+    .shinbun-photo img{
+
+        transition:none;
+
+    }
+
+    .featured-news.has-image:hover
+    .featured-news-image img,
+
+    .recent-news-card:hover
+    .recent-news-image img{
+
+        transform:none;
+
+    }
+
+}
+
+    
 </style>
 </head>
 
@@ -2443,7 +2802,7 @@ document.addEventListener("keydown", function(event){
 
 <script src="./supabase.js?v=3"></script>
 
-<script src="./shinbun.js?v=3"></script>
+<script src="./shinbun.js?v=4"></script>
 
 </body>
 </html>
