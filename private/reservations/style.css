@@ -1,0 +1,672 @@
+
+/* ═════════════════════════════════════
+   YŌRŌ — PRIVATE RESERVATION SYSTEM
+   夜楼 ・ 予約管理
+═════════════════════════════════════ */
+
+:root {
+    --background: #0d090b;
+    --surface: #160e11;
+    --burgundy: #260e15;
+    --bronze: #a88b74;
+    --gold: #c5a384;
+    --text: #e0cbbb;
+    --muted: #927b70;
+    --border: #50352e;
+    --success: #89b795;
+    --danger: #b57272;
+    --warning: #c19b65;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* AMBIENTACIÓN */
+
+.ambient-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(92, 20, 37, .24),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(62, 18, 28, .15),
+            transparent 55%
+        ),
+        #0d090b;
+}
+
+/* CONTENEDOR */
+
+.reservation-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 55px 24px 30px;
+    animation: portalEnter .8s ease both;
+}
+
+@keyframes portalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ENCABEZADO */
+
+.portal-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.japanese-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 12px;
+    color: var(--bronze);
+    letter-spacing: 5px;
+}
+
+.portal-header h1 {
+    font-size: clamp(48px, 10vw, 76px);
+    font-weight: 500;
+    letter-spacing: .18em;
+    margin: 12px 0;
+    color: var(--text);
+}
+
+.header-line,
+.footer-line {
+    width: 100px;
+    height: 1px;
+    margin: 20px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--bronze),
+        transparent
+    );
+}
+
+.portal-subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+.restricted-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* PANELES */
+
+.login-panel,
+.content-panel {
+    padding: 28px;
+    border: 1px solid var(--border);
+
+    background: linear-gradient(
+        145deg,
+        rgba(38, 14, 21, .5),
+        rgba(16, 10, 12, .95)
+    );
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+}
+
+.login-panel {
+    max-width: 470px;
+    margin: 0 auto;
+}
+
+.login-panel h2,
+.content-panel h2 {
+    font-size: 34px;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.login-panel h2,
+.login-panel .section-kicker,
+.login-panel .section-description {
+    text-align: center;
+}
+
+.section-kicker {
+    font-family: "Noto Serif JP", serif;
+    font-size: 11px;
+    color: var(--bronze);
+    letter-spacing: 3px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.5;
+    margin: 8px 0 25px;
+}
+
+/* FORMULARIOS */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    color: var(--bronze);
+    font-size: 15px;
+    letter-spacing: .5px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+
+    background: rgba(9, 6, 8, .75);
+    border: 1px solid var(--border);
+    border-radius: 0;
+
+    color: var(--text);
+    font-family: inherit;
+    font-size: 17px;
+
+    outline: none;
+    transition: border-color .25s ease;
+}
+
+input:focus {
+    border-color: var(--gold);
+}
+
+input::placeholder {
+    color: #887169;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: .25s ease;
+    min-height: 44px;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.primary-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+
+    border: 1px solid var(--bronze);
+
+    background: linear-gradient(
+        135deg,
+        #45202a,
+        #260e15
+    );
+
+    color: var(--text);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.primary-button:hover:not(:disabled) {
+    background: #51232f;
+    border-color: var(--gold);
+}
+
+.secondary-button {
+    padding: 10px 15px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--bronze);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.secondary-button:hover:not(:disabled) {
+    color: var(--text);
+    border-color: var(--bronze);
+}
+
+.form-message {
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--bronze);
+    overflow-wrap: anywhere;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success {
+    color: var(--success);
+}
+
+.form-message.error {
+    color: var(--danger);
+}
+
+/* SESIÓN ADMINISTRATIVA */
+
+.staff-session {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.staff-session h2 {
+    font-size: 32px;
+    font-weight: 500;
+    margin: 5px 0;
+}
+
+#staff-role {
+    color: var(--bronze);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* ESTADÍSTICAS */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+
+    background: rgba(38, 14, 21, .3);
+    border: 1px solid var(--border);
+}
+
+.stat-number {
+    font-size: 38px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--bronze);
+    text-align: center;
+}
+
+/* NAVEGACIÓN */
+
+.panel-navigation {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 18px;
+}
+
+.nav-button {
+    padding: 12px 5px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.nav-button.active {
+    color: var(--text);
+    background: var(--burgundy);
+    border-color: var(--bronze);
+}
+
+.nav-button:hover {
+    color: var(--text);
+}
+
+/* RESERVAS */
+
+.reservations-list,
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.reservation-card {
+    padding: 20px;
+    background: rgba(10, 7, 9, .55);
+    border: 1px solid var(--border);
+    animation: portalEnter .35s ease both;
+}
+
+.reservation-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.reservation-name {
+    font-size: 29px;
+    font-weight: 500;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.reservation-group {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--bronze);
+    margin: 4px 0 0;
+}
+
+.reservation-status {
+    color: var(--warning);
+    font-size: 10px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    padding-top: 7px;
+}
+
+.reservation-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 15px 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.reservation-timer {
+    color: var(--gold);
+    font-size: 25px;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    height: 3px;
+    background: #302023;
+    overflow: hidden;
+    margin: 12px 0 18px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #71303e,
+        var(--bronze)
+    );
+    transition: width .5s linear;
+}
+
+.reservation-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.renew-button,
+.release-button {
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--bronze);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.renew-button:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(168, 139, 116, .08);
+}
+
+.release-button {
+    color: var(--danger);
+}
+
+.release-button:hover:not(:disabled) {
+    border-color: var(--danger);
+    background: rgba(181, 114, 114, .08);
+}
+
+/* DURACIÓN */
+
+.duration-notice {
+    text-align: center;
+    padding: 20px;
+    margin: 12px 0;
+    background: rgba(38, 14, 21, .4);
+    border: 1px solid var(--border);
+}
+
+.duration-notice span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--bronze);
+}
+
+.duration-notice strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 500;
+    margin: 8px 0;
+}
+
+.duration-notice p {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+}
+
+/* HISTORIAL */
+
+.history-item {
+    padding: 15px 0 15px 15px;
+    border-left: 1px solid var(--bronze);
+    border-bottom: 1px solid var(--border);
+}
+
+.history-name {
+    font-size: 23px;
+    margin: 0 0 5px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.history-action {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+}
+
+.history-meta {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.empty-state {
+    padding: 30px 10px;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+}
+
+/* REGRESO AL ARCHIVO */
+
+.return-container {
+    text-align: center;
+    margin: 35px 0;
+}
+
+.return-link {
+    color: var(--bronze);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: color .25s ease;
+}
+
+.return-link:hover {
+    color: var(--text);
+}
+
+/* PIE DE PÁGINA */
+
+.portal-footer {
+    text-align: center;
+    padding-top: 10px;
+    color: var(--muted);
+}
+
+.portal-footer span {
+    font-family: "Noto Serif JP", serif;
+    font-size: 17px;
+    letter-spacing: 5px;
+    color: var(--bronze);
+}
+
+.portal-footer p {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.portal-footer small {
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 480px) {
+
+    .reservation-container {
+        padding: 35px 16px 25px;
+    }
+
+    .portal-header {
+        margin-bottom: 30px;
+    }
+
+    .portal-subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .login-panel,
+    .content-panel {
+        padding: 20px 16px;
+    }
+
+    .login-panel h2,
+    .content-panel h2 {
+        font-size: 29px;
+    }
+
+    .staff-session h2 {
+        font-size: 26px;
+    }
+
+    .secondary-button {
+        font-size: 10px;
+        padding: 10px;
+    }
+
+    .reservation-card {
+        padding: 16px;
+    }
+
+    .reservation-name {
+        font-size: 25px;
+    }
+
+    .reservation-status {
+        font-size: 9px;
+    }
+
+    .stat-label {
+        letter-spacing: 1px;
+    }
+
+    .nav-button {
+        letter-spacing: 1px;
+    }
+
+    input {
+        font-size: 16px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
