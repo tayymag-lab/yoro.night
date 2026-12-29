@@ -2,6 +2,7 @@
 /* ==========================================
    YŌRŌ SHINBUN — 編集局
    SISTEMA DE ADMINISTRACIÓN EDITORIAL
+   VERSIÓN 7 — FOTOGRAFÍAS
    ========================================== */
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -13,7 +14,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     let editor = null;
     let messageTimer;
 
+    let selectedImage = null;
+    let previewObjectURL = null;
+    let uploadedImageURL = null;
+    let savingArticle = false;
+
     const TIMEZONE = "America/Argentina/Buenos_Aires";
+
+    const IMAGE_BUCKET = "shinbun-images";
+    const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+    const IMAGE_TYPES = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+    };
 
     function notify(text, type = "success") {
 
@@ -28,7 +43,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     if (!db) {
-        notify("No se encontró la conexión con Supabase.", "error");
+
+        notify(
+            "No se encontró la conexión con Supabase.",
+            "error"
+        );
+
         return;
     }
 
@@ -132,6 +152,307 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     /* ======================================
+       SISTEMA DE FOTOGRAFÍAS
+       ====================================== */
+
+    function safeImageURL(value) {
+
+        if (!value) return "";
+
+        try {
+
+            const url = new URL(value);
+
+            return url.protocol === "https:"
+                ? url.href
+                : "";
+
+        } catch {
+
+            return "";
+        }
+    }
+
+    function releasePreviewURL() {
+
+        if (previewObjectURL) {
+
+            URL.revokeObjectURL(previewObjectURL);
+
+            previewObjectURL = null;
+        }
+    }
+
+    function hideImagePreview() {
+
+        $("imagePreview").removeAttribute("src");
+        $("imagePreviewPanel").hidden = true;
+        $("imageFileName").textContent = "";
+    }
+
+    function showImagePreview(url, description) {
+
+        $("imagePreview").hidden = false;
+        $("imagePreviewPanel").hidden = false;
+
+        $("imageFileName").textContent = description;
+
+        $("imagePreview").src = url;
+    }
+
+    function resetImageSelection() {
+
+        releasePreviewURL();
+
+        selectedImage = null;
+        uploadedImageURL = null;
+
+        $("articleImageFile").value = "";
+        $("articleImage").value = "";
+
+        $("imageUploadProgress").hidden = true;
+
+        hideImagePreview();
+    }
+
+    function loadExistingImage(value) {
+
+        resetImageSelection();
+
+        $("articleImage").value = value || "";
+
+        const url = safeImageURL(value);
+
+        if (url) {
+
+            showImagePreview(
+                url,
+                "Fotografía actual de la publicación."
+            );
+        }
+    }
+
+    $("articleImageFile").addEventListener("change", event => {
+
+        if (savingArticle) return;
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!Object.hasOwn(IMAGE_TYPES, file.type)) {
+
+            notify(
+                "Formato no permitido. Utilizá JPG, PNG o WEBP.",
+                "error"
+            );
+
+            event.target.value = "";
+
+            return;
+        }
+
+        if (file.size > MAX_IMAGE_SIZE || file.size === 0) {
+
+            notify(
+                "La fotografía debe tener un tamaño válido de hasta 5 MB.",
+                "error"
+            );
+
+            event.target.value = "";
+
+            return;
+        }
+
+        releasePreviewURL();
+
+        selectedImage = file;
+        uploadedImageURL = null;
+
+        $("articleImage").value = "";
+
+        previewObjectURL = URL.createObjectURL(file);
+
+        const size = (file.size / 1024 / 1024).toFixed(2);
+
+        showImagePreview(
+            previewObjectURL,
+            `${file.name} · ${size} MB`
+        );
+    });
+
+    $("changeImage").addEventListener("click", () => {
+
+        if (savingArticle) return;
+
+        $("articleImageFile").click();
+    });
+
+    $("removeImage").addEventListener("click", () => {
+
+        if (savingArticle) return;
+
+        resetImageSelection();
+
+        notify("Fotografía quitada del formulario.");
+    });
+
+    $("articleImage").addEventListener("input", () => {
+
+        if (savingArticle) return;
+
+        releasePreviewURL();
+
+        selectedImage = null;
+        uploadedImageURL = null;
+
+        $("articleImageFile").value = "";
+
+        const url = safeImageURL(
+            $("articleImage").value.trim()
+        );
+
+        if (url) {
+
+            showImagePreview(
+                url,
+                "Fotografía mediante URL externa."
+            );
+
+        } else {
+
+            hideImagePreview();
+        }
+    });
+
+    $("imagePreview").addEventListener("error", () => {
+
+        $("imagePreview").hidden = true;
+
+        $("imageFileName").textContent =
+            "No se pudo cargar la vista previa. Revisá la fotografía o su URL.";
+    });
+
+    $("imagePreview").addEventListener("load", () => {
+
+        $("imagePreview").hidden = false;
+    });
+
+    /* ======================================
+       SUBIR FOTOGRAFÍA A SUPABASE
+       ====================================== */
+
+    async function uploadArticleImage() {
+
+        if (!selectedImage) {
+
+            const value = $("articleImage").value.trim();
+
+            if (!value) return null;
+
+            const url = safeImageURL(value);
+
+            if (!url) {
+
+                throw new Error(
+                    "Ingresá una URL de imagen válida que utilice HTTPS."
+                );
+            }
+
+            return url;
+        }
+
+        // Reutilizar una subida exitosa si falla
+        // posteriormente el guardado de la noticia.
+
+        if (uploadedImageURL) {
+
+            return uploadedImageURL;
+        }
+
+        const extension = IMAGE_TYPES[selectedImage.type];
+
+        const fileName =
+            crypto.randomUUID() + "." + extension;
+
+        const filePath =
+            "articles/" + fileName;
+
+        $("imageUploadProgress").hidden = false;
+
+        $("imageUploadText").textContent =
+            "Subiendo fotografía a YŌRŌ SHINBUN...";
+
+        try {
+
+            const { error } = await db.storage
+                .from(IMAGE_BUCKET)
+                .upload(filePath, selectedImage, {
+                    cacheControl: "3600",
+                    contentType: selectedImage.type,
+                    upsert: false
+                });
+
+            if (error) {
+
+                throw new Error(
+                    "No se pudo subir la fotografía: " +
+                    error.message
+                );
+            }
+
+            const { data } = db.storage
+                .from(IMAGE_BUCKET)
+                .getPublicUrl(filePath);
+
+            if (!data?.publicUrl) {
+
+                throw new Error(
+                    "No se pudo obtener la URL de la fotografía."
+                );
+            }
+
+            uploadedImageURL = data.publicUrl;
+
+            $("imageUploadText").textContent =
+                "Fotografía subida correctamente.";
+
+            return uploadedImageURL;
+
+        } finally {
+
+            $("imageUploadProgress").hidden = true;
+        }
+    }
+
+    /* ======================================
+       BLOQUEO DURANTE EL GUARDADO
+       ====================================== */
+
+    function setSaving(value) {
+
+        savingArticle = value;
+
+        $("articleForm")
+            .querySelectorAll("input, textarea, select, button")
+            .forEach(element => {
+
+                element.disabled = value;
+            });
+
+        $("newArticle").disabled = value;
+        $("showArticles").disabled = value;
+        $("logoutButton").disabled = value;
+
+        const button = $("articleForm")
+            .querySelector('button[type="submit"]');
+
+        button.textContent = value
+            ? "GUARDANDO PUBLICACIÓN..."
+            : "GUARDAR PUBLICACIÓN";
+    }
+
+    /* ======================================
        AUTENTICACIÓN
        ====================================== */
 
@@ -154,11 +475,16 @@ document.addEventListener("DOMContentLoaded", async () => {
             .maybeSingle();
 
         if (result.error) {
+
             notify(result.error.message, "error");
+
             return;
         }
 
-        if (!result.data || !roles[result.data.role]) {
+        if (
+            !result.data ||
+            !Object.hasOwn(roles, result.data.role)
+        ) {
 
             await db.auth.signOut();
 
@@ -228,12 +554,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     });
 
-    $("logoutButton")?.addEventListener("click", async () => {
+    $("logoutButton").addEventListener("click", async () => {
+
+        if (savingArticle) return;
 
         const { error } = await db.auth.signOut();
 
         if (error) {
+
             notify(error.message, "error");
+
             return;
         }
 
@@ -241,6 +571,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         articles = [];
 
         $("articlesList").replaceChildren();
+
         $("editorPanel").hidden = true;
         $("loginPanel").hidden = false;
 
@@ -264,7 +595,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             .order("created_at", { ascending: false });
 
         if (error) {
+
             notify(error.message, "error");
+
             return;
         }
 
@@ -298,6 +631,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         Object.entries(stats).forEach(([id, value]) => {
 
             if ($(id)) {
+
                 $(id).textContent = value;
             }
         });
@@ -312,10 +646,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         const container = $("articlesList");
 
         const search = (
-            $("searchArticles")?.value || ""
+            $("searchArticles").value || ""
         ).trim().toLowerCase();
 
-        const filter = $("filterStatus")?.value || "all";
+        const filter = $("filterStatus").value || "all";
 
         const filtered = articles.filter(article => {
 
@@ -337,7 +671,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             const empty = document.createElement("p");
 
             empty.className = "muted";
-            empty.textContent = "No hay publicaciones para mostrar.";
+
+            empty.textContent =
+                "No hay publicaciones para mostrar.";
 
             container.appendChild(empty);
 
@@ -349,9 +685,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             const currentStatus = getStatus(article);
 
             const card = document.createElement("article");
+
             card.className = "article-card";
 
             const meta = document.createElement("div");
+
             meta.className = "article-meta";
 
             const status = document.createElement("span");
@@ -371,9 +709,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             meta.appendChild(category);
 
             const title = document.createElement("h3");
+
             title.textContent = article.title;
 
             const subtitle = document.createElement("p");
+
             subtitle.textContent = article.subtitle || "";
 
             const author = document.createElement("p");
@@ -395,6 +735,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
 
             const actions = document.createElement("div");
+
             actions.className = "article-actions";
 
             function addButton(text, callback, className = "") {
@@ -405,7 +746,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                 button.textContent = text;
                 button.className = className;
 
-                button.addEventListener("click", callback);
+                button.addEventListener("click", () => {
+
+                    if (!savingArticle) callback();
+                });
 
                 actions.appendChild(button);
             }
@@ -451,9 +795,29 @@ document.addEventListener("DOMContentLoaded", async () => {
                 );
             }
 
+            card.append(meta, title);
+
+            const imageURL = safeImageURL(article.image_url);
+
+            if (imageURL) {
+
+                const image = document.createElement("img");
+
+                image.src = imageURL;
+                image.alt = article.title;
+                image.loading = "lazy";
+                image.referrerPolicy = "no-referrer";
+                image.className = "article-thumbnail";
+
+                image.addEventListener("error", () => {
+
+                    image.remove();
+                });
+
+                card.appendChild(image);
+            }
+
             card.append(
-                meta,
-                title,
                 subtitle,
                 author,
                 date,
@@ -464,12 +828,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    $("searchArticles")?.addEventListener(
+    $("searchArticles").addEventListener(
         "input",
         renderArticles
     );
 
-    $("filterStatus")?.addEventListener(
+    $("filterStatus").addEventListener(
         "change",
         renderArticles
     );
@@ -506,26 +870,34 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("articleDate").value = "";
 
         $("formTitle").textContent = "Nueva publicación";
+
+        resetImageSelection();
     }
 
-    $("newArticle")?.addEventListener("click", () => {
+    $("newArticle").addEventListener("click", () => {
+
+        if (savingArticle) return;
 
         resetForm();
         showForm();
     });
 
-    $("showArticles")?.addEventListener("click", () => {
+    $("showArticles").addEventListener("click", () => {
+
+        if (savingArticle) return;
 
         showArticles();
     });
 
     function cancelForm() {
 
+        if (savingArticle) return;
+
         resetForm();
         showArticles();
     }
 
-    $("cancelArticle")?.addEventListener("click", cancelForm);
+    $("cancelArticle").addEventListener("click", cancelForm);
 
     $("cancelEdit")?.addEventListener("click", cancelForm);
 
@@ -546,9 +918,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function editArticle(id) {
 
+        if (savingArticle) return;
+
         const article = articles.find(a => a.id === id);
 
         if (!article) return;
+
+        resetForm();
 
         $("formTitle").textContent = "Editar publicación";
 
@@ -562,7 +938,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             article.author || "Redacción YŌRŌ";
 
         $("articleContent").value = article.content;
-        $("articleImage").value = article.image_url || "";
+
         $("articleFeatured").checked = article.featured;
 
         $("articleStatus").value =
@@ -570,7 +946,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                 ? "published"
                 : article.status;
 
-        $("articleDate").value = localDate(article.published_at);
+        $("articleDate").value =
+            localDate(article.published_at);
+
+        loadExistingImage(article.image_url);
 
         showForm();
     }
@@ -583,7 +962,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         event.preventDefault();
 
-        if (!editor) return;
+        if (!editor || savingArticle) return;
 
         const id = $("articleId").value;
         const title = $("articleTitle").value.trim();
@@ -593,7 +972,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!title || !content) {
 
-            notify("Completá el título y el contenido.", "error");
+            notify(
+                "Completá el título y el contenido.",
+                "error"
+            );
 
             return;
         }
@@ -606,7 +988,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (date && !selectedDate) {
 
-            notify("La fecha seleccionada no es válida.", "error");
+            notify(
+                "La fecha seleccionada no es válida.",
+                "error"
+            );
 
             return;
         }
@@ -652,7 +1037,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             title,
 
-            subtitle: $("articleSubtitle").value.trim() || null,
+            subtitle:
+                $("articleSubtitle").value.trim() || null,
 
             slug: previous?.slug ||
                 generateSlug(title) + "-" +
@@ -667,7 +1053,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             author: $("articleAuthor").value.trim() ||
                 "Redacción YŌRŌ",
 
-            image_url: $("articleImage").value.trim() || null,
+            image_url: null,
 
             featured: $("articleFeatured").checked,
 
@@ -678,13 +1064,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             updated_at: new Date().toISOString()
         };
 
-        const button = event.target.querySelector(
-            'button[type="submit"]'
-        );
-
-        button.disabled = true;
+        setSaving(true);
 
         try {
+
+            // Subir fotografía antes de guardar la noticia.
+
+            article.image_url = await uploadArticleImage();
 
             let result;
 
@@ -740,7 +1126,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         } finally {
 
-            button.disabled = false;
+            setSaving(false);
         }
     });
 
@@ -750,7 +1136,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     async function changeStatus(id, status) {
 
-        if (!editor) return;
+        if (!editor || savingArticle) return;
 
         const article = articles.find(a => a.id === id);
 
@@ -825,6 +1211,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     async function deleteArticle(id) {
 
+        if (savingArticle) return;
+
         if (!canDelete()) {
 
             notify(
@@ -870,7 +1258,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     setInterval(() => {
 
-        if (!editor) return;
+        if (!editor || savingArticle) return;
 
         updateStats();
         renderArticles();
