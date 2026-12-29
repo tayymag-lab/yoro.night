@@ -2154,356 +2154,57 @@ button.news-read{
 </nav>
 
 
+
 <!-- ═══════════════════════════════════════
-     CONTENIDO PRINCIPAL
+     CONTENIDO PRINCIPAL DINÁMICO
      ═══════════════════════════════════════ -->
 
 <main class="shinbun-main">
 
+    <section class="news-section" id="noticias">
 
-<section class="news-section" id="noticias">
+        <div class="shinbun-loading"
+             role="status">
 
+            <span class="loading-jp">
+                夜報
+            </span>
 
-    <!-- ═══════════════════════════════════════
-         ENCABEZADO
-         ═══════════════════════════════════════ -->
+            <div class="loading-divider">
 
-    <div class="section-heading">
+                <span></span>
 
-        <span class="section-heading-jp">
-            最新情報
-        </span>
+                <b>◆</b>
 
-        <span class="section-heading-line"></span>
+                <span></span>
 
-        <span class="section-heading-es">
-            ÚLTIMAS NOTICIAS
-        </span>
+            </div>
 
-    </div>
+            <p class="loading-title">
+                PREPARANDO LA EDICIÓN
+            </p>
 
-<!-- ═══════════════════════════════════════
-     NOTICIA PRINCIPAL
-     ═══════════════════════════════════════ -->
-
-<article
-    class="featured-news"
-    onclick="window.location.href='noticias/la-noche-comienza.html'"
-    role="button"
-    tabindex="0"
-    onkeydown="if(event.key==='Enter') window.location.href='noticias/la-noche-comienza.html'"
->
-
-    <div class="featured-news-inner">
-
-        <div class="featured-news-kicker">
-
-            <span>◆</span>
-
-            IC · ACTUALIDAD
-
-            <span>◆</span>
+            <p class="loading-subtitle">
+                La noche aún tiene historias que contar.
+            </p>
 
         </div>
 
+    </section>
 
-        <h1>
-            LA NOCHE<br>
-            COMIENZA
-        </h1>
+    <section class="news-section"
+             id="personajes"></section>
 
+    <section class="news-section"
+             id="agenda"></section>
 
-        <div class="featured-news-rule"></div>
+    <section class="news-section"
+             id="avisos"></section>
 
-
-        <p class="featured-news-lead">
-            Nuevos rostros, acontecimientos y movimientos
-            comienzan a cambiar el ritmo de YŌRŌ.
-        </p>
-
-
-        <div class="featured-news-meta">
-
-            <span>
-                22 · SEPTIEMBRE · 2026
-            </span>
-
-            <span class="meta-dot">
-                ◆
-            </span>
-
-            <span>
-                EDICIÓN Nº 001
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <div class="featured-news-corner top-left">
-        夜
-    </div>
-
-    <div class="featured-news-corner top-right">
-        報
-    </div>
-
-    <div class="featured-news-corner bottom-left">
-        01
-    </div>
-
-    <div class="featured-news-corner bottom-right">
-        YŌRŌ
-    </div>
-
-</article>
-  
-
-    <!-- ═══════════════════════════════════════
-         MÁS RECIENTES
-         ═══════════════════════════════════════ -->
-
-    <div class="recent-news-header">
-
-        <div class="recent-news-title">
-
-            <span class="recent-news-jp">
-                続報
-            </span>
-
-            <strong>
-                MÁS RECIENTES
-            </strong>
-
-        </div>
-
-        <span class="recent-news-line"></span>
-
-        <span class="recent-news-count">
-            03
-        </span>
-
-    </div>
-
-
-    <div class="recent-news-grid">
-
-
-        <!-- ═══════════════════════════════════════
-             NOTICIA 01
-             ═══════════════════════════════════════ -->
-
-        <article class="recent-news-card">
-
-            <div class="recent-news-top">
-
-                <span class="recent-news-category">
-                    IC · YŌRŌ
-                </span>
-
-                <span class="recent-news-number">
-                    01
-                </span>
-
-            </div>
-
-
-            <div class="recent-news-content">
-
-                <h2>
-                    NUEVOS ROSTROS
-                    EN LA CIUDAD
-                </h2>
-
-                <p>
-                    Nuevos personajes comienzan a formar
-                    parte de la vida nocturna de YŌRŌ.
-                </p>
-
-            </div>
-
-
-<div class="recent-news-footer">
-
-    <span>
-        21 · SEP · 2026
-    </span>
-
-    <a
-        href="noticias/nuevos-rostros.html"
-        class="news-read">
-        → LEER
-    </a>
-
-</div>
-        </article>
-
-
-        <!-- ═══════════════════════════════════════
-             NOTICIA 02
-             ═══════════════════════════════════════ -->
-
-        <article class="recent-news-card">
-
-            <div class="recent-news-top">
-
-                <span class="recent-news-category">
-                    OOC · COMUNIDAD
-                </span>
-
-                <span class="recent-news-number">
-                    02
-                </span>
-
-            </div>
-
-
-            <div class="recent-news-content">
-
-                <h2>
-                    ACTUALIZACIÓN
-                    DEL REGLAMENTO
-                </h2>
-
-                <p>
-                    Se incorporaron nuevas disposiciones
-                    para mejorar la organización del rol.
-                </p>
-
-            </div>
-
-
-            <div class="recent-news-footer">
-
-                <span>
-                    20 · SEP · 2026
-                </span>
-
-                <button
-                    class="news-read"
-                    onclick="openNews('news2')">
-                    → LEER
-                </button>
-
-            </div>
-
-        </article>
-
-
-        <!-- ═══════════════════════════════════════
-             NOTICIA 03
-             ═══════════════════════════════════════ -->
-
-        <article class="recent-news-card">
-
-            <div class="recent-news-top">
-
-                <span class="recent-news-category">
-                    EVENTO
-                </span>
-
-                <span class="recent-news-number">
-                    03
-                </span>
-
-            </div>
-
-
-            <div class="recent-news-content">
-
-                <h2>
-                    UNA NUEVA NOCHE
-                    SE ACERCA
-                </h2>
-
-                <p>
-                    Próximamente se anunciarán nuevos
-                    acontecimientos dentro de YŌRŌ.
-                </p>
-
-            </div>
-
-
-            <div class="recent-news-footer">
-
-                <span>
-                    18 · SEP · 2026
-                </span>
-
-                <button
-                    class="news-read"
-                    onclick="openNews('news3')">
-                    → LEER
-                </button>
-
-            </div>
-
-        </article>
-
-    </div>
-
-</section>
-
-
-<!-- ═══════════════════════════════════════
-     SECCIONES FUTURAS
-     ═══════════════════════════════════════ -->
-
-<section class="future-section" id="personajes">
-
-    <span>
-        登場人物
-    </span>
-
-    <p>
-        PERSONAJES · PRÓXIMAMENTE
-    </p>
-
-</section>
-
-
-<section class="future-section" id="agenda">
-
-    <span>
-        今夜の予定
-    </span>
-
-    <p>
-        AGENDA · PRÓXIMAMENTE
-    </p>
-
-</section>
-
-
-<section class="future-section" id="avisos">
-
-    <span>
-        掲示板
-    </span>
-
-    <p>
-        AVISOS · PRÓXIMAMENTE
-    </p>
-
-</section>
-
-
-<section class="future-section" id="rumores">
-
-    <span>
-        噂
-    </span>
-
-    <p>
-        RUMORES · PRÓXIMAMENTE
-    </p>
-
-</section>
-
+    <section class="news-section"
+             id="rumores"></section>
 
 </main>
-
 
 <!-- ═══════════════════════════════════════
      MODAL DE NOTICIAS
