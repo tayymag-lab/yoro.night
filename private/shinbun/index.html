@@ -1653,7 +1653,29 @@ header{
 .featured-news:active{
     transform:translateY(0);
 }
+/* BOTONES DE LECTURA DINÁMICOS */
 
+button.news-read{
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    padding:8px 0;
+}
+
+.featured-news .news-read{
+    margin-top:25px;
+    color:var(--gold);
+}
+
+.recent-news-card h2,
+.featured-news h1{
+    overflow-wrap:anywhere;
+}
+
+.news-section{
+    scroll-margin-top:25px;
+}
+    
 </style>
 </head>
 
