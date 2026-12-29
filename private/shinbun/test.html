@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SHINBUN — Test</title>
+
+<style>
+
+body{
+    background:#0b0a0b;
+    color:#e8e0d4;
+    padding:25px;
+    font-family:Georgia,serif;
+}
+
+h1{
+    color:#b59a68;
+}
+
+pre{
+    padding:20px;
+    border:1px solid #494348;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>夜報 · SHINBUN</h1>
+
+<p>Prueba de conexión con Supabase.</p>
+
+<pre id="resultado">Conectando...</pre>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase.js"></script>
+
+<script>
+
+async function comprobarConexion(){
+
+    const resultado =
+        document.getElementById("resultado");
+
+    try{
+
+        const { data, error } =
+            await window.shinbunDB
+            .from("shinbun_articles")
+            .select("title, category, status");
+
+        if(error){
+            throw error;
+        }
+
+        resultado.textContent =
+            "CONEXIÓN CORRECTA\n\n" +
+            "Publicaciones encontradas: " +
+            data.length +
+            "\n\n" +
+            JSON.stringify(data,null,2);
+
+    }catch(error){
+
+        resultado.textContent =
+            "ERROR DE CONEXIÓN\n\n" +
+            error.message;
+
+    }
+
+}
+
+comprobarConexion();
+
+</script>
+
+</body>
+
+</html>
