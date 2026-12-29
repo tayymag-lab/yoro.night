@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Redacción — YŌRŌ SHINBUN</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./redaccion.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="./index.html" class="back-link">
+        ← SHINBUN
+    </a>
+
+    <div class="brand-jp">編集局</div>
+
+    <h1>YŌRŌ SHINBUN</h1>
+
+    <p class="brand-subtitle">
+        REDACCIÓN · ACCESO ADMINISTRATIVO
+    </p>
+
+    <div class="ornament">◆</div>
+
+</header>
+
+<main>
+
+    <!-- INICIO DE SESIÓN -->
+
+    <section id="loginPanel" class="panel">
+
+        <h2>Acceso editorial</h2>
+
+        <p class="muted">
+            Área exclusiva del personal autorizado.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Correo electrónico</label>
+
+            <input
+                type="email"
+                id="email"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Contraseña</label>
+
+            <input
+                type="password"
+                id="password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                INGRESAR
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- PANEL ADMINISTRATIVO -->
+
+    <section id="editorPanel" hidden>
+
+        <div class="panel editor-profile">
+
+            <div>
+
+                <h2 id="editorName"></h2>
+
+                <p id="editorRole" class="gold"></p>
+
+            </div>
+
+            <button id="logoutButton" type="button">
+                SALIR
+            </button>
+
+        </div>
+
+
+        <!-- ESTADÍSTICAS -->
+
+        <div class="stats-grid">
+
+            <div class="stat">
+                <strong id="countPublished">0</strong>
+                <span>PUBLICADAS</span>
+            </div>
+
+            <div class="stat">
+                <strong id="countDrafts">0</strong>
+                <span>BORRADORES</span>
+            </div>
+
+            <div class="stat">
+                <strong id="countScheduled">0</strong>
+                <span>PROGRAMADAS</span>
+            </div>
+
+            <div class="stat">
+                <strong id="countArchived">0</strong>
+                <span>ARCHIVADAS</span>
+            </div>
+
+        </div>
+
+
+        <!-- NAVEGACIÓN -->
+
+        <nav class="editor-nav">
+
+            <button id="newArticle" type="button">
+                + NUEVA PUBLICACIÓN
+            </button>
+
+            <button id="showArticles" type="button">
+                PUBLICACIONES
+            </button>
+
+        </nav>
+
+
+        <!-- FORMULARIO -->
+
+        <section id="articlePanel" class="panel" hidden>
+
+            <h2 id="formTitle">Nueva publicación</h2>
+
+            <form id="articleForm">
+
+                <input type="hidden" id="articleId">
+
+                <label for="articleTitle">Título</label>
+
+                <input
+                    id="articleTitle"
+                    type="text"
+                    required
+                >
+
+                <label for="articleSubtitle">Subtítulo</label>
+
+                <textarea
+                    id="articleSubtitle"
+                    rows="2"
+                ></textarea>
+
+                <label for="articleCategory">Categoría</label>
+
+                <select id="articleCategory">
+
+                    <option value="noticias">Noticias</option>
+                    <option value="personajes">Personajes</option>
+                    <option value="agenda">Agenda</option>
+                    <option value="avisos">Avisos</option>
+                    <option value="rumores">Rumores</option>
+
+                </select>
+
+                <label for="articleRoleType">Tipo de contenido</label>
+
+                <select id="articleRoleType">
+
+                    <option value="IC">IC · Dentro del rol</option>
+                    <option value="OOC">OOC · Fuera del rol</option>
+
+                </select>
+
+                <label for="articleAuthor">Autor</label>
+
+                <input
+                    type="text"
+                    id="articleAuthor"
+                    value="Redacción YŌRŌ"
+                    required
+                >
+
+                <label for="articleContent">Contenido</label>
+
+                <textarea
+                    id="articleContent"
+                    rows="12"
+                    required
+                ></textarea>
+
+                <label for="articleImage">URL de imagen</label>
+
+                <input
+                    type="url"
+                    id="articleImage"
+                    placeholder="https://..."
+                >
+
+                <label class="check-label">
+
+                    <input
+                        type="checkbox"
+                        id="articleFeatured"
+                    >
+
+                    Destacar en portada
+
+                </label>
+
+                <label for="articleStatus">Estado</label>
+
+                <select id="articleStatus">
+
+                    <option value="draft">Borrador</option>
+                    <option value="published">Publicada</option>
+                    <option value="archived">Archivada</option>
+
+                </select>
+
+                <label for="articleDate">
+                    Fecha y hora de publicación
+                </label>
+
+                <input
+                    type="datetime-local"
+                    id="articleDate"
+                >
+
+                <p class="muted">
+                    Si seleccionás Publicada y elegís una fecha
+                    futura, quedará programada.
+                </p>
+
+                <button type="submit">
+                    GUARDAR PUBLICACIÓN
+                </button>
+
+                <button id="cancelArticle" type="button">
+                    CANCELAR
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- LISTADO DE PUBLICACIONES -->
+
+        <section id="articlesPanel" class="panel">
+
+            <h2>Publicaciones</h2>
+
+            <input
+                type="search"
+                id="searchArticles"
+                placeholder="Buscar publicación..."
+            >
+
+            <select id="filterStatus">
+
+                <option value="all">Todos los estados</option>
+                <option value="published">Publicadas</option>
+                <option value="draft">Borradores</option>
+                <option value="scheduled">Programadas</option>
+                <option value="archived">Archivadas</option>
+
+            </select>
+
+            <div id="articlesList"></div>
+
+        </section>
+
+    </section>
+
+    <p id="message" role="status"></p>
+
+</main>
+
+<footer>
+
+    <div class="ornament">◆</div>
+
+    <p>夜はすべてを知っている</p>
+
+    <p>La noche sabe de todo.</p>
+
+    <small>YŌRŌ SHINBUN · REDACCIÓN</small>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="./supabase.js?v=4"></script>
+
+<script src="./redaccion.js?v=1"></script>
+
+</body>
+</html>
