@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0d090b">
+
+    <title>YŌRŌ — Reservation System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+
+    <div class="ambient-background" aria-hidden="true"></div>
+
+    <main class="reservation-container">
+
+        <!-- ENCABEZADO -->
+
+        <header class="portal-header">
+
+            <div class="japanese-title">
+                夜楼 ・ 予約管理
+            </div>
+
+            <h1>YŌRŌ</h1>
+
+            <div class="header-line"></div>
+
+            <p class="portal-subtitle">
+                PRIVATE RESERVATION SYSTEM
+            </p>
+
+            <p class="restricted-label">
+                RESTRICTED ACCESS · STAFF ONLY
+            </p>
+
+        </header>
+
+        <!-- INICIO DE SESIÓN -->
+
+        <section id="login-section" class="login-panel">
+
+            <div class="section-kicker">
+                管理者認証
+            </div>
+
+            <h2>Administrative Access</h2>
+
+            <p class="section-description">
+                Acceso exclusivo para el personal
+                autorizado de YŌRŌ.
+            </p>
+
+            <form id="login-form">
+
+                <label for="login-email">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Correo administrativo"
+                    autocomplete="username"
+                    required>
+
+                <label for="login-password">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="••••••••••••"
+                    autocomplete="current-password"
+                    required>
+
+                <button
+                    type="submit"
+                    id="login-button"
+                    class="primary-button">
+
+                    INGRESAR AL ARCHIVO
+
+                </button>
+
+                <p id="login-message"
+                   class="form-message"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- PANEL ADMINISTRATIVO -->
+
+        <section id="staff-panel" hidden>
+
+            <div class="staff-session">
+
+                <div>
+
+                    <span class="section-kicker">
+                        ACTIVE SESSION
+                    </span>
+
+                    <h2 id="staff-name"></h2>
+
+                    <p id="staff-role"></p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="logout-button"
+                    class="secondary-button">
+
+                    CERRAR SESIÓN
+
+                </button>
+
+            </div>
+
+            <!-- ESTADÍSTICAS -->
+
+            <div class="statistics-grid">
+
+                <article class="stat-card">
+
+                    <span id="active-count"
+                          class="stat-number">
+                        00
+                    </span>
+
+                    <span class="stat-label">
+                        RESERVAS ACTIVAS
+                    </span>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <span class="stat-number">
+                        24 h
+                    </span>
+
+                    <span class="stat-label">
+                        DURACIÓN
+                    </span>
+
+                </article>
+
+            </div>
+
+            <!-- NAVEGACIÓN -->
+
+            <nav class="panel-navigation"
+                 aria-label="Panel de reservas">
+
+                <button
+                    type="button"
+                    class="nav-button active"
+                    data-panel="reservations">
+
+                    RESERVAS
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-button"
+                    data-panel="new">
+
+                    NUEVA
+
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-button"
+                    data-panel="history">
+
+                    HISTORIAL
+
+                </button>
+
+            </nav>
+
+            <p id="panel-message"
+               class="form-message"
+               role="status"></p>
+
+            <!-- RESERVAS ACTIVAS -->
+
+            <section
+                id="reservations-panel"
+                class="content-panel">
+
+                <div class="section-kicker">
+                    予約名簿
+                </div>
+
+                <h2>Reserved Roles</h2>
+
+                <p class="section-description">
+                    Algunos nombres ya tienen
+                    un lugar en la noche.
+                </p>
+
+                <input
+                    type="search"
+                    id="reservation-search"
+                    aria-label="Buscar reservas"
+                    placeholder="Buscar personaje o grupo...">
+
+                <div id="reservations-list"
+                     class="reservations-list">
+                </div>
+
+            </section>
+
+            <!-- NUEVA RESERVA -->
+
+            <section
+                id="new-panel"
+                class="content-panel"
+                hidden>
+
+                <div class="section-kicker">
+                    新規予約
+                </div>
+
+                <h2>New Reservation</h2>
+
+                <p class="section-description">
+                    Registrar un nuevo personaje.
+                </p>
+
+                <form id="reservation-form">
+
+                    <label for="character-name">
+                        Nombre del personaje
+                    </label>
+
+                    <input
+                        type="text"
+                        id="character-name"
+                        placeholder="Ej. Winter"
+                        maxlength="100"
+                        required>
+
+                    <label for="group-name">
+                        Grupo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="group-name"
+                        placeholder="Ej. aespa"
+                        maxlength="100"
+                        required>
+
+                    <div class="duration-notice">
+
+                        <span>DURACIÓN DE RESERVA</span>
+
+                        <strong>24 HORAS</strong>
+
+                        <p>
+                            El personaje será liberado
+                            automáticamente al finalizar
+                            el plazo.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="reserve-button"
+                        class="primary-button">
+
+                        CONFIRMAR RESERVA
+
+                    </button>
+
+                    <p id="reservation-message"
+                       class="form-message"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- HISTORIAL -->
+
+            <section
+                id="history-panel"
+                class="content-panel"
+                hidden>
+
+                <div class="section-kicker">
+                    管理記録
+                </div>
+
+                <h2>Activity Log</h2>
+
+                <p class="section-description">
+                    Registro de movimientos
+                    administrativos.
+                </p>
+
+                <div id="history-list"
+                     class="history-list">
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- REGRESAR AL ARCHIVO -->
+
+        <div class="return-container">
+
+            <a href="../../archive.html"
+               class="return-link">
+
+                ← REGRESAR AL ARCHIVO
+
+            </a>
+
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+
+        <footer class="portal-footer">
+
+            <div class="footer-line"></div>
+
+            <span>夜楼</span>
+
+            <p>YŌRŌ © — PRIVATE ARCHIVE</p>
+
+            <small>
+                Confidential administrative records.
+            </small>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
