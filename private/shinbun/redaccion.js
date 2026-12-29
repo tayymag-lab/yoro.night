@@ -1,3 +1,4 @@
+
 /* ==========================================
    YŌRŌ SHINBUN — 編集局
    SISTEMA DE ADMINISTRACIÓN EDITORIAL
@@ -5,13 +6,14 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-   const db = window.shinbunDB;
-
+    const db = window.shinbunDB;
     const $ = id => document.getElementById(id);
 
     let articles = [];
     let editor = null;
     let messageTimer;
+
+    const TIMEZONE = "America/Argentina/Buenos_Aires";
 
     function notify(text, type = "success") {
 
@@ -52,6 +54,84 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     /* ======================================
+       PERMISOS
+       ====================================== */
+
+    function canDelete() {
+
+        return editor &&
+            ["owner", "co_owner"].includes(editor.role);
+    }
+
+    /* ======================================
+       FECHAS Y PROGRAMACIÓN
+       ====================================== */
+
+    function getStatus(article) {
+
+        if (
+            article.status === "published" &&
+            article.published_at &&
+            new Date(article.published_at).getTime() > Date.now()
+        ) {
+            return "scheduled";
+        }
+
+        return article.status;
+    }
+
+    function localDate(value) {
+
+        if (!value) return "";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: TIMEZONE,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+        }).formatToParts(date);
+
+        const p = Object.fromEntries(
+            parts.map(part => [part.type, part.value])
+        );
+
+        return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+    }
+
+    function argentinaDate(value) {
+
+        if (!value) return null;
+
+        const date = new Date(value + ":00-03:00");
+
+        if (Number.isNaN(date.getTime())) return null;
+
+        return date;
+    }
+
+    function formatDate(value) {
+
+        if (!value) return "";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        return new Intl.DateTimeFormat("es-AR", {
+            timeZone: TIMEZONE,
+            dateStyle: "medium",
+            timeStyle: "short"
+        }).format(date) + " hs";
+    }
+
+    /* ======================================
        AUTENTICACIÓN
        ====================================== */
 
@@ -59,6 +139,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         $("editorPanel").hidden = true;
         $("loginPanel").hidden = false;
+
+        editor = null;
 
         const { data, error } = await db.auth.getUser();
 
@@ -96,6 +178,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("loginPanel").hidden = true;
         $("editorPanel").hidden = false;
 
+        resetForm();
+        showArticles();
+
         await loadArticles();
     }
 
@@ -120,7 +205,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
 
             if (error) {
-                notify("No se pudo iniciar sesión: " + error.message, "error");
+
+                notify(
+                    "No se pudo iniciar sesión: " + error.message,
+                    "error"
+                );
+
                 return;
             }
 
@@ -128,10 +218,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             await verifySession();
 
+        } catch (error) {
+
+            notify(error.message, "error");
+
         } finally {
 
             button.disabled = false;
-
         }
     });
 
@@ -152,6 +245,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("loginPanel").hidden = false;
 
         resetForm();
+        updateStats();
 
         notify("Sesión cerrada.");
     });
@@ -161,6 +255,8 @@ document.addEventListener("DOMContentLoaded", async () => {
        ====================================== */
 
     async function loadArticles() {
+
+        if (!editor) return;
 
         const { data, error } = await db
             .from("shinbun_articles")
@@ -180,36 +276,31 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function updateStats() {
 
-    const stats = {
+        const stats = {
 
-        countPublished: articles.filter(
-            a => a.status === "published"
-        ).length,
+            countPublished: articles.filter(
+                a => getStatus(a) === "published"
+            ).length,
 
-        countDrafts: articles.filter(
-            a => a.status === "draft"
-        ).length,
+            countDrafts: articles.filter(
+                a => getStatus(a) === "draft"
+            ).length,
 
-        countScheduled: articles.filter(
-            a => a.status === "scheduled"
-        ).length,
+            countScheduled: articles.filter(
+                a => getStatus(a) === "scheduled"
+            ).length,
 
-        countArchived: articles.filter(
-            a => a.status === "archived"
-        ).length
+            countArchived: articles.filter(
+                a => getStatus(a) === "archived"
+            ).length
+        };
 
-    };
+        Object.entries(stats).forEach(([id, value]) => {
 
-    Object.entries(stats).forEach(([id, value]) => {
-
-        if ($(id)) {
-
-            $(id).textContent = value;
-
-        }
-
-    });
-
+            if ($(id)) {
+                $(id).textContent = value;
+            }
+        });
     }
 
     /* ======================================
@@ -222,7 +313,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const search = (
             $("searchArticles")?.value || ""
-        ).toLowerCase();
+        ).trim().toLowerCase();
 
         const filter = $("filterStatus")?.value || "all";
 
@@ -233,9 +324,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 .includes(search);
 
             const matchesStatus =
-                !filter ||
                 filter === "all" ||
-                article.status === filter;
+                getStatus(article) === filter;
 
             return matchesSearch && matchesStatus;
         });
@@ -256,6 +346,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         filtered.forEach(article => {
 
+            const currentStatus = getStatus(article);
+
             const card = document.createElement("article");
             card.className = "article-card";
 
@@ -264,10 +356,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const status = document.createElement("span");
 
-            status.className = "status status-" + article.status;
+            status.className = "status status-" + currentStatus;
 
             status.textContent =
-                statuses[article.status] || article.status;
+                statuses[currentStatus] || currentStatus;
 
             meta.appendChild(status);
 
@@ -289,6 +381,19 @@ document.addEventListener("DOMContentLoaded", async () => {
             author.textContent =
                 "Autor: " + (article.author || "Redacción YŌRŌ");
 
+            const date = document.createElement("p");
+
+            date.className = "muted";
+
+            if (article.published_at) {
+
+                date.textContent =
+                    (currentStatus === "scheduled"
+                        ? "Programada para: "
+                        : "Fecha editorial: ") +
+                    formatDate(article.published_at);
+            }
+
             const actions = document.createElement("div");
             actions.className = "article-actions";
 
@@ -307,38 +412,51 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             addButton("EDITAR", () => editArticle(article.id));
 
-            if (article.status !== "published") {
+            if (currentStatus !== "published") {
 
-                addButton("PUBLICAR", () =>
+                addButton("PUBLICAR AHORA", () =>
                     changeStatus(article.id, "published")
                 );
             }
 
-            if (article.status !== "archived") {
+            if (
+                currentStatus !== "archived" &&
+                currentStatus !== "scheduled" &&
+                article.published_at &&
+                new Date(article.published_at).getTime() <= Date.now()
+            ) {
 
                 addButton("ARCHIVAR", () =>
                     changeStatus(article.id, "archived")
                 );
             }
 
-            if (article.status !== "draft") {
+            if (currentStatus !== "draft") {
 
-                addButton("BORRADOR", () =>
-                    changeStatus(article.id, "draft")
+                addButton(
+                    currentStatus === "scheduled"
+                        ? "CANCELAR PROGRAMACIÓN"
+                        : "BORRADOR",
+
+                    () => changeStatus(article.id, "draft")
                 );
             }
 
-            addButton(
-                "ELIMINAR",
-                () => deleteArticle(article.id),
-                "delete-button"
-            );
+            if (canDelete()) {
+
+                addButton(
+                    "ELIMINAR",
+                    () => deleteArticle(article.id),
+                    "delete-button"
+                );
+            }
 
             card.append(
                 meta,
                 title,
                 subtitle,
                 author,
+                date,
                 actions
             );
 
@@ -357,20 +475,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     );
 
     /* ======================================
-       FORMULARIO EDITORIAL
+       NAVEGACIÓN EDITORIAL
        ====================================== */
 
     function showForm() {
 
-        $("articleForm").hidden = false;
+        $("articlePanel").hidden = false;
+        $("articlesPanel").hidden = true;
 
-        $("articleForm").closest(".panel")
-            ?.removeAttribute("hidden");
-
-        $("articleForm").scrollIntoView({
+        $("articlePanel").scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
+    }
+
+    function showArticles() {
+
+        $("articlePanel").hidden = true;
+        $("articlesPanel").hidden = false;
     }
 
     function resetForm() {
@@ -381,6 +503,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("articleAuthor").value = "Redacción YŌRŌ";
         $("articleStatus").value = "draft";
         $("articleFeatured").checked = false;
+        $("articleDate").value = "";
+
+        $("formTitle").textContent = "Nueva publicación";
     }
 
     $("newArticle")?.addEventListener("click", () => {
@@ -389,9 +514,24 @@ document.addEventListener("DOMContentLoaded", async () => {
         showForm();
     });
 
-    $("cancelEdit")?.addEventListener("click", resetForm);
+    $("showArticles")?.addEventListener("click", () => {
 
-    $("cancelArticle")?.addEventListener("click", resetForm);
+        showArticles();
+    });
+
+    function cancelForm() {
+
+        resetForm();
+        showArticles();
+    }
+
+    $("cancelArticle")?.addEventListener("click", cancelForm);
+
+    $("cancelEdit")?.addEventListener("click", cancelForm);
+
+    /* ======================================
+       FORMULARIO EDITORIAL
+       ====================================== */
 
     function generateSlug(title) {
 
@@ -404,35 +544,32 @@ document.addEventListener("DOMContentLoaded", async () => {
             .slice(0, 90) || "publicacion";
     }
 
-    function localDate(value) {
-
-        if (!value) return "";
-
-        const date = new Date(value);
-
-        date.setMinutes(
-            date.getMinutes() - date.getTimezoneOffset()
-        );
-
-        return date.toISOString().slice(0, 16);
-    }
-
     function editArticle(id) {
 
         const article = articles.find(a => a.id === id);
 
         if (!article) return;
 
+        $("formTitle").textContent = "Editar publicación";
+
         $("articleId").value = article.id;
         $("articleTitle").value = article.title;
         $("articleSubtitle").value = article.subtitle || "";
         $("articleCategory").value = article.category;
-        $("articleRoleType").value = article.role_type;
-        $("articleAuthor").value = article.author;
+        $("articleRoleType").value = article.role_type || "IC";
+
+        $("articleAuthor").value =
+            article.author || "Redacción YŌRŌ";
+
         $("articleContent").value = article.content;
         $("articleImage").value = article.image_url || "";
         $("articleFeatured").checked = article.featured;
-        $("articleStatus").value = article.status;
+
+        $("articleStatus").value =
+            getStatus(article) === "scheduled"
+                ? "published"
+                : article.status;
+
         $("articleDate").value = localDate(article.published_at);
 
         showForm();
@@ -461,56 +598,83 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        if (
-            status === "scheduled" &&
-            (!date || new Date(date) <= new Date())
-        ) {
+        const previous = articles.find(a => a.id === id);
 
-            notify("Seleccioná una fecha futura.", "error");
+        const selectedDate = argentinaDate(date);
+
+        let publishedAt = null;
+
+        if (date && !selectedDate) {
+
+            notify("La fecha seleccionada no es válida.", "error");
 
             return;
         }
 
-        const previous = articles.find(a => a.id === id);
+        if (status === "published") {
 
-        let publishedAt = null;
+            if (selectedDate) {
 
-        if (status === "scheduled") {
+                publishedAt = selectedDate.toISOString();
 
-            publishedAt = new Date(date).toISOString();
-
-        } else if (status === "published") {
-
-            publishedAt =
+            } else if (
                 previous?.status === "published" &&
-                previous.published_at
-                    ? previous.published_at
-                    : new Date().toISOString();
+                previous.published_at &&
+                getStatus(previous) !== "scheduled"
+            ) {
+
+                publishedAt = previous.published_at;
+
+            } else {
+
+                publishedAt = new Date().toISOString();
+            }
 
         } else if (status === "archived") {
 
-            publishedAt = previous?.published_at || null;
+            if (
+                !previous?.published_at ||
+                new Date(previous.published_at).getTime() > Date.now()
+            ) {
+
+                notify(
+                    "Solo podés archivar publicaciones que ya fueron publicadas.",
+                    "error"
+                );
+
+                return;
+            }
+
+            publishedAt = previous.published_at;
         }
 
         const article = {
 
             title,
+
             subtitle: $("articleSubtitle").value.trim() || null,
 
             slug: previous?.slug ||
-                generateSlug(title) + "-" + crypto.randomUUID().slice(0, 8),
+                generateSlug(title) + "-" +
+                crypto.randomUUID().slice(0, 8),
 
             content,
+
             category: $("articleCategory").value,
+
             role_type: $("articleRoleType").value,
 
             author: $("articleAuthor").value.trim() ||
                 "Redacción YŌRŌ",
 
             image_url: $("articleImage").value.trim() || null,
+
             featured: $("articleFeatured").checked,
+
             status,
+
             published_at: publishedAt,
+
             updated_at: new Date().toISOString()
         };
 
@@ -549,15 +713,30 @@ document.addEventListener("DOMContentLoaded", async () => {
                 return;
             }
 
-            notify(
-                id
-                    ? "Publicación actualizada."
-                    : "Publicación creada correctamente."
-            );
+            if (getStatus(article) === "scheduled") {
+
+                notify(
+                    "Publicación programada para el " +
+                    formatDate(publishedAt)
+                );
+
+            } else {
+
+                notify(
+                    id
+                        ? "Publicación actualizada."
+                        : "Publicación creada correctamente."
+                );
+            }
 
             resetForm();
+            showArticles();
 
             await loadArticles();
+
+        } catch (error) {
+
+            notify(error.message, "error");
 
         } finally {
 
@@ -577,9 +756,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!article) return;
 
+        if (
+            status === "published" &&
+            !confirm("¿Publicar esta noticia ahora?")
+        ) return;
+
+        if (
+            status === "draft" &&
+            getStatus(article) === "scheduled" &&
+            !confirm("¿Cancelar la programación de esta noticia?")
+        ) return;
+
         const changes = {
 
             status,
+
             updated_at: new Date().toISOString()
         };
 
@@ -593,7 +784,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         } else if (status === "archived") {
 
-            changes.published_at = article.published_at || null;
+            if (
+                !article.published_at ||
+                new Date(article.published_at).getTime() > Date.now()
+            ) {
+
+                notify(
+                    "La publicación todavía no fue publicada.",
+                    "error"
+                );
+
+                return;
+            }
+
+            changes.published_at = article.published_at;
         }
 
         const { error } = await db
@@ -621,7 +825,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     async function deleteArticle(id) {
 
-        if (!editor) return;
+        if (!canDelete()) {
+
+            notify(
+                "No tenés permiso para eliminar publicaciones.",
+                "error"
+            );
+
+            return;
+        }
 
         const article = articles.find(a => a.id === id);
 
@@ -651,6 +863,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         await loadArticles();
     }
+
+    /* ======================================
+       ACTUALIZACIÓN AUTOMÁTICA DEL PANEL
+       ====================================== */
+
+    setInterval(() => {
+
+        if (!editor) return;
+
+        updateStats();
+        renderArticles();
+
+    }, 15000);
 
     /* ======================================
        INICIALIZACIÓN
