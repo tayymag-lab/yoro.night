@@ -840,3 +840,399 @@ footer small{
         margin-top:45px;
     }
 }
+/* ==========================================
+   YŌRŌ SHINBUN — 写真
+   SISTEMA DE FOTOGRAFÍAS EDITORIALES
+   ========================================== */
+
+.image-editor{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin:20px 0;
+
+    padding:25px;
+
+    border:1px solid var(--line);
+
+    background:rgba(0,0,0,.18);
+
+}
+
+.image-editor-heading{
+
+    margin-bottom:8px;
+
+}
+
+.image-editor-heading span{
+
+    color:var(--gold);
+
+    font-family:"Noto Serif JP",serif;
+
+    font-size:.6rem;
+
+    letter-spacing:3px;
+
+}
+
+.image-editor-heading h3{
+
+    margin-top:10px;
+
+    color:var(--text);
+
+    font-family:"Playfair Display",serif;
+
+    font-size:1.4rem;
+
+    font-weight:500;
+
+}
+
+/* SELECTOR DE FOTOGRAFÍAS */
+
+.image-upload-area{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    min-height:190px;
+
+    padding:25px 15px;
+
+    margin:0;
+
+    border:1px dashed var(--line);
+
+    background:#0b0a0b;
+
+    cursor:pointer;
+
+    text-align:center;
+
+    transition:
+
+        border-color .3s ease,
+
+        background .3s ease;
+
+}
+
+.image-upload-area:hover,
+.image-editor:focus-within .image-upload-area{
+
+    border-color:var(--gold);
+
+}
+
+.image-upload-area:hover{
+
+    background:rgba(181,154,104,.035);
+
+}
+
+.upload-symbol{
+
+    color:var(--gold);
+
+    font-size:2.6rem;
+
+    font-weight:400;
+
+    line-height:1;
+
+}
+
+.image-upload-area strong{
+
+    color:var(--text);
+
+    font-family:"Noto Serif JP",serif;
+
+    font-size:.65rem;
+
+    font-weight:400;
+
+    letter-spacing:2px;
+
+}
+
+.image-upload-area small{
+
+    color:var(--muted);
+
+    font-size:.85rem;
+
+    letter-spacing:1px;
+
+}
+
+.image-file-input{
+
+    position:absolute;
+
+    width:1px;
+
+    height:1px;
+
+    padding:0;
+
+    overflow:hidden;
+
+    clip-path:inset(50%);
+
+    white-space:nowrap;
+
+}
+
+/* VISTA PREVIA */
+
+#imagePreviewPanel{
+
+    padding:15px;
+
+    border:1px solid var(--line);
+
+    background:#0b0a0b;
+
+}
+
+.image-preview-heading{
+
+    margin-bottom:15px;
+
+    color:var(--gold);
+
+    font-family:"Noto Serif JP",serif;
+
+    font-size:.6rem;
+
+    letter-spacing:2px;
+
+}
+
+#imagePreview{
+
+    display:block;
+
+    width:100%;
+
+    max-height:380px;
+
+    object-fit:contain;
+
+    background:#080708;
+
+    border:1px solid var(--line);
+
+}
+
+#imageFileName{
+
+    margin-top:12px;
+
+    overflow-wrap:anywhere;
+
+    font-size:.9rem;
+
+}
+
+.image-actions{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+#removeImage{
+
+    color:var(--red-light);
+
+    border-color:var(--red);
+
+}
+
+#removeImage:hover{
+
+    background:rgba(125,32,41,.15);
+
+}
+
+/* SEPARADOR */
+
+.image-separator{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin:10px 0;
+
+    color:var(--muted);
+
+    font-family:"Noto Serif JP",serif;
+
+    font-size:.55rem;
+
+    letter-spacing:2px;
+
+}
+
+.image-separator::before,
+.image-separator::after{
+
+    content:"";
+
+    height:1px;
+
+    background:var(--line);
+
+    flex:1;
+
+}
+
+/* INDICADOR DE SUBIDA */
+
+#imageUploadProgress{
+
+    padding:15px;
+
+    border:1px solid var(--line);
+
+}
+
+.upload-progress-track{
+
+    position:relative;
+
+    width:100%;
+
+    height:4px;
+
+    overflow:hidden;
+
+    background:var(--line);
+
+}
+
+.upload-progress-bar{
+
+    position:absolute;
+
+    width:40%;
+
+    height:100%;
+
+    background:var(--gold);
+
+    animation:shinbunUpload 1.3s infinite ease-in-out;
+
+}
+
+@keyframes shinbunUpload{
+
+    from{
+
+        left:-40%;
+
+    }
+
+    to{
+
+        left:100%;
+
+    }
+
+}
+
+#imageUploadText{
+
+    margin-top:12px;
+
+    color:var(--gold);
+
+    text-align:center;
+
+    font-size:.9rem;
+
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media(max-width:700px){
+
+    .image-editor{
+
+        padding:15px;
+
+    }
+
+    .image-editor-heading h3{
+
+        font-size:1.2rem;
+
+    }
+
+    .image-upload-area{
+
+        min-height:165px;
+
+    }
+
+    .image-actions button{
+
+        padding:12px 8px;
+
+        font-size:.5rem;
+
+        letter-spacing:1px;
+
+    }
+
+    #imagePreview{
+
+        max-height:280px;
+
+    }
+
+    .image-separator{
+
+        font-size:.48rem;
+
+        letter-spacing:1px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .upload-progress-bar{
+
+        animation:none;
+
+        width:100%;
+
+    }
+
+}
