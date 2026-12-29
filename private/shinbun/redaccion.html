@@ -8,7 +8,9 @@
 <title>Redacción — YŌRŌ SHINBUN</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-
+<link
+    href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css"
+    rel="stylesheet">
 <link rel="stylesheet" href="./redaccion.css?v=3">
 
 </head>
@@ -192,13 +194,221 @@
                     required
                 >
 
-                <label for="articleContent">Contenido</label>
+               
+<!-- ======================================
+     EDITOR DE TEXTO ENRIQUECIDO
+     ====================================== -->
 
-                <textarea
-                    id="articleContent"
-                    rows="12"
-                    required
-                ></textarea>
+<section class="rich-editor-section">
+
+    <div class="rich-editor-heading">
+
+        <span>執筆 · EDITORIAL</span>
+
+        <h3>Contenido de la publicación</h3>
+
+        <p>
+            Redactá y personalizá el contenido
+            de tu publicación.
+        </p>
+
+    </div>
+
+    <div class="rich-editor-wrapper">
+
+        <div id="editorToolbar">
+
+            <!-- ENCABEZADOS -->
+
+            <span class="ql-formats">
+
+                <select class="ql-header"
+                        aria-label="Encabezado">
+
+                    <option selected></option>
+
+                    <option value="2"></option>
+
+                    <option value="3"></option>
+
+                </select>
+
+            </span>
+
+            <!-- FORMATO -->
+
+            <span class="ql-formats">
+
+                <button type="button"
+                        class="ql-bold"
+                        title="Negrita"
+                        aria-label="Negrita"></button>
+
+                <button type="button"
+                        class="ql-italic"
+                        title="Cursiva"
+                        aria-label="Cursiva"></button>
+
+                <button type="button"
+                        class="ql-underline"
+                        title="Subrayado"
+                        aria-label="Subrayado"></button>
+
+                <button type="button"
+                        class="ql-strike"
+                        title="Tachado"
+                        aria-label="Tachado"></button>
+
+            </span>
+
+            <!-- ALINEACIÓN -->
+
+            <span class="ql-formats">
+
+                <select class="ql-align"
+                        aria-label="Alineación">
+
+                    <option selected></option>
+
+                    <option value="center"></option>
+
+                    <option value="right"></option>
+
+                    <option value="justify"></option>
+
+                </select>
+
+            </span>
+
+            <!-- LISTAS -->
+
+            <span class="ql-formats">
+
+                <button type="button"
+                        class="ql-list"
+                        value="ordered"
+                        title="Lista numerada"
+                        aria-label="Lista numerada"></button>
+
+                <button type="button"
+                        class="ql-list"
+                        value="bullet"
+                        title="Lista con viñetas"
+                        aria-label="Lista con viñetas"></button>
+
+            </span>
+
+            <!-- ELEMENTOS EDITORIALES -->
+
+            <span class="ql-formats">
+
+                <button type="button"
+                        class="ql-blockquote"
+                        title="Cita editorial"
+                        aria-label="Cita editorial"></button>
+
+                <button type="button"
+                        class="ql-link"
+                        title="Insertar enlace"
+                        aria-label="Insertar enlace"></button>
+
+                <button type="button"
+                        id="editorDivider"
+                        title="Insertar separador"
+                        aria-label="Insertar separador">
+
+                    <svg viewBox="0 0 18 18">
+
+                        <line
+                            class="ql-stroke"
+                            x1="3"
+                            y1="9"
+                            x2="15"
+                            y2="9">
+                        </line>
+
+                    </svg>
+
+                </button>
+
+            </span>
+
+            <!-- HISTORIAL -->
+
+            <span class="ql-formats">
+
+                <button type="button"
+                        id="editorUndo"
+                        title="Deshacer"
+                        aria-label="Deshacer">
+
+                    ↶
+
+                </button>
+
+                <button type="button"
+                        id="editorRedo"
+                        title="Rehacer"
+                        aria-label="Rehacer">
+
+                    ↷
+
+                </button>
+
+                <button type="button"
+                        class="ql-clean"
+                        title="Limpiar formato"
+                        aria-label="Limpiar formato"></button>
+
+            </span>
+
+        </div>
+
+        <!-- ÁREA DE ESCRITURA -->
+
+        <div id="richEditor"></div>
+
+        <!-- ESTADÍSTICAS -->
+
+        <div class="rich-editor-footer">
+
+            <span>
+
+                <strong id="editorWordCount">0</strong>
+                palabras
+
+            </span>
+
+            <span>
+
+                <strong id="editorCharCount">0</strong>
+                caracteres
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- COMPATIBILIDAD CON SUPABASE -->
+
+    <textarea
+        id="articleContent"
+        hidden></textarea>
+
+    <input
+        type="hidden"
+        id="articleContentHTML">
+
+    <p class="rich-editor-note">
+
+        ◆ El formato se conservará al guardar
+        la publicación.
+
+    </p>
+
+</section>
+
 
                 <!-- ======================================
      FOTOGRAFÍA EDITORIAL
@@ -402,10 +612,23 @@
 
 </footer>
    
+<!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<!-- EDITOR ENRIQUECIDO -->
+
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+
+<!-- PROTECCIÓN DEL CONTENIDO -->
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.1/dist/purify.min.js"></script>
+
+<!-- CONEXIÓN -->
+
 <script src="./supabase.js?v=3"></script>
+
+<!-- ADMINISTRACIÓN -->
 
 <script src="./redaccion.js?v=8"></script>
 
