@@ -267,7 +267,7 @@ async function loadShinbun(){
         renderShinbun();
 
     }catch(error){
-
+document.querySelector(".shinbun-loading")?.remove();
         console.error(
 
             "SHINBUN — Error:",
