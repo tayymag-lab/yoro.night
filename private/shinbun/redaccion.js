@@ -2,7 +2,7 @@
 /* ==========================================
    YŌRŌ SHINBUN — 編集局
    SISTEMA DE ADMINISTRACIÓN EDITORIAL
-   VERSIÓN 7 — FOTOGRAFÍAS
+   VERSIÓN 9 — EDITOR ENRIQUECIDO
    ========================================== */
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     let articles = [];
     let editor = null;
     let messageTimer;
+    let quill = null;
 
     let selectedImage = null;
     let previewObjectURL = null;
@@ -29,28 +30,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         "image/png": "png",
         "image/webp": "webp"
     };
-
-    function notify(text, type = "success") {
-
-        $("message").textContent = text;
-        $("message").className = type;
-
-        clearTimeout(messageTimer);
-
-        messageTimer = setTimeout(() => {
-            $("message").textContent = "";
-        }, 6000);
-    }
-
-    if (!db) {
-
-        notify(
-            "No se encontró la conexión con Supabase.",
-            "error"
-        );
-
-        return;
-    }
 
     const roles = {
         owner: "Owner",
@@ -74,6 +53,386 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     /* ======================================
+       NOTIFICACIONES
+       ====================================== */
+
+    function notify(text, type = "success") {
+
+        $("message").textContent = text;
+        $("message").className = type;
+
+        clearTimeout(messageTimer);
+
+        messageTimer = setTimeout(() => {
+            $("message").textContent = "";
+        }, 6000);
+    }
+
+    if (!db) {
+
+        notify(
+            "No se encontró la conexión con Supabase.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (!window.Quill || !window.DOMPurify) {
+
+        notify(
+            "No se pudo cargar el editor enriquecido. Actualizá la página.",
+            "error"
+        );
+
+        return;
+    }
+
+    /* ======================================
+       SANITIZACIÓN DEL CONTENIDO
+       ====================================== */
+
+    function sanitizeHTML(value) {
+
+        const fragment = DOMPurify.sanitize(
+            String(value || ""),
+            {
+                ALLOWED_TAGS: [
+                    "p", "br",
+                    "strong", "b",
+                    "em", "i",
+                    "u", "s", "strike",
+                    "h2", "h3",
+                    "blockquote",
+                    "ol", "ul", "li",
+                    "a", "hr", "span"
+                ],
+
+                ALLOWED_ATTR: [
+                    "href",
+                    "class",
+                    "data-list"
+                ],
+
+                ALLOW_DATA_ATTR: false,
+                ALLOW_ARIA_ATTR: false,
+                RETURN_DOM_FRAGMENT: true
+            }
+        );
+
+        const allowedClasses = new Set([
+            "ql-align-center",
+            "ql-align-right",
+            "ql-align-justify",
+            "ql-ui"
+        ]);
+
+        fragment.querySelectorAll("[class]")
+            .forEach(element => {
+
+                const classes = Array.from(
+                    element.classList
+                ).filter(name =>
+                    allowedClasses.has(name)
+                );
+
+                if (classes.length) {
+
+                    element.className = classes.join(" ");
+
+                } else {
+
+                    element.removeAttribute("class");
+                }
+            });
+
+        fragment.querySelectorAll("[data-list]")
+            .forEach(element => {
+
+                const value =
+                    element.getAttribute("data-list");
+
+                if (
+                    element.tagName !== "LI" ||
+                    !["ordered", "bullet"].includes(value)
+                ) {
+
+                    element.removeAttribute("data-list");
+                }
+            });
+
+        fragment.querySelectorAll("a")
+            .forEach(link => {
+
+                try {
+
+                    const url = new URL(
+                        link.getAttribute("href") || ""
+                    );
+
+                    if (
+                        !["https:", "http:"]
+                            .includes(url.protocol)
+                    ) {
+
+                        throw new Error("Enlace no permitido");
+                    }
+
+                    link.setAttribute("href", url.href);
+
+                    link.setAttribute(
+                        "rel",
+                        "noopener noreferrer"
+                    );
+
+                    link.setAttribute("target", "_blank");
+
+                } catch {
+
+                    link.replaceWith(...link.childNodes);
+                }
+            });
+
+        const container = document.createElement("div");
+
+        container.appendChild(fragment);
+
+        return container.innerHTML;
+    }
+
+    /* ======================================
+       SEPARADOR EDITORIAL PERSONALIZADO
+       ====================================== */
+
+    const BlockEmbed = Quill.import("blots/block/embed");
+
+    class EditorialDivider extends BlockEmbed {}
+
+    EditorialDivider.blotName = "divider";
+    EditorialDivider.tagName = "HR";
+
+    Quill.register(EditorialDivider);
+
+    /* ======================================
+       INICIALIZAR EDITOR ENRIQUECIDO
+       ====================================== */
+
+    function initializeRichEditor() {
+
+        quill = new Quill("#richEditor", {
+
+            theme: "snow",
+
+            placeholder:
+                "La noche tiene una historia que contar...",
+
+            modules: {
+
+                toolbar: "#editorToolbar",
+
+                history: {
+                    delay: 1000,
+                    maxStack: 100,
+                    userOnly: true
+                }
+            },
+
+            formats: [
+                "header",
+                "bold",
+                "italic",
+                "underline",
+                "strike",
+                "align",
+                "list",
+                "blockquote",
+                "link",
+                "divider"
+            ]
+        });
+
+        quill.root.setAttribute(
+            "aria-label",
+            "Contenido de la publicación"
+        );
+
+        quill.on("text-change", syncRichEditor);
+
+        $("editorUndo").addEventListener("click", () => {
+
+            if (savingArticle) return;
+
+            quill.history.undo();
+
+            syncRichEditor();
+        });
+
+        $("editorRedo").addEventListener("click", () => {
+
+            if (savingArticle) return;
+
+            quill.history.redo();
+
+            syncRichEditor();
+        });
+
+        $("editorDivider").addEventListener("click", () => {
+
+            if (savingArticle) return;
+
+            const range = quill.getSelection(true);
+
+            if (!range) return;
+
+            const index = range.index;
+
+            quill.history.cutoff();
+
+            if (range.length) {
+
+                quill.deleteText(
+                    index,
+                    range.length,
+                    "user"
+                );
+            }
+
+            quill.insertText(
+                index,
+                "\n",
+                "user"
+            );
+
+            quill.insertEmbed(
+                index + 1,
+                "divider",
+                true,
+                "user"
+            );
+
+            quill.setSelection(
+                Math.min(index + 2, quill.getLength() - 1),
+                0,
+                "silent"
+            );
+
+            quill.history.cutoff();
+
+            syncRichEditor();
+        });
+
+        syncRichEditor();
+    }
+
+    /* ======================================
+       SINCRONIZAR CONTENIDO Y CONTADORES
+       ====================================== */
+
+    function syncRichEditor() {
+
+        if (!quill) return;
+
+        const text = quill.getText().trim();
+
+        const html = sanitizeHTML(
+            quill.root.innerHTML
+        );
+
+        $("articleContent").value = text;
+
+        $("articleContentHTML").value =
+            text ? html : "";
+
+        const words = text
+            ? text.split(/\s+/).length
+            : 0;
+
+        $("editorWordCount").textContent = words;
+
+        $("editorCharCount").textContent =
+            Array.from(text).length;
+    }
+
+    /* ======================================
+       LIMPIAR EDITOR
+       ====================================== */
+
+    function resetRichEditor() {
+
+        if (!quill) return;
+
+        quill.setText("", "silent");
+
+        quill.history.clear();
+
+        syncRichEditor();
+    }
+
+    /* ======================================
+       RECUPERAR CONTENIDO DE PUBLICACIONES
+       ====================================== */
+
+    function loadRichContent(article) {
+
+        if (!quill) return;
+
+        quill.setText("", "silent");
+
+        const html = sanitizeHTML(
+            article.content_html || ""
+        );
+
+        if (html.trim()) {
+
+            const delta = quill.clipboard.convert({
+                html
+            });
+
+            quill.setContents(delta, "silent");
+
+            if (
+                !quill.getText().trim() &&
+                article.content
+            ) {
+
+                quill.setText(
+                    article.content,
+                    "silent"
+                );
+            }
+
+        } else {
+
+            // Compatibilidad con noticias antiguas.
+
+            quill.setText(
+                article.content || "",
+                "silent"
+            );
+        }
+
+        quill.history.clear();
+
+        syncRichEditor();
+    }
+
+    try {
+
+        initializeRichEditor();
+
+    } catch (error) {
+
+        console.error("SHINBUN — Editor:", error);
+
+        notify(
+            "No se pudo inicializar el editor de texto.",
+            "error"
+        );
+
+        return;
+    }
+
+    /* ======================================
        PERMISOS
        ====================================== */
 
@@ -94,6 +453,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             article.published_at &&
             new Date(article.published_at).getTime() > Date.now()
         ) {
+
             return "scheduled";
         }
 
@@ -362,9 +722,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             return url;
         }
 
-        // Reutilizar una subida exitosa si falla
-        // posteriormente el guardado de la noticia.
-
         if (uploadedImageURL) {
 
             return uploadedImageURL;
@@ -440,6 +797,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                 element.disabled = value;
             });
 
+        if (quill) {
+
+            quill.enable(!value);
+        }
+
+        $("editorToolbar").inert = value;
+
         $("newArticle").disabled = value;
         $("showArticles").disabled = value;
         $("logoutButton").disabled = value;
@@ -465,7 +829,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const { data, error } = await db.auth.getUser();
 
-        if (error || !data.user) return;
+        if (error || !data?.user) return;
 
         const result = await db
             .from("shinbun_editors")
@@ -803,7 +1167,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 const image = document.createElement("img");
 
-                image.src = imageURL;
                 image.alt = article.title;
                 image.loading = "lazy";
                 image.referrerPolicy = "no-referrer";
@@ -813,6 +1176,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                     image.remove();
                 });
+
+                image.src = imageURL;
 
                 card.appendChild(image);
             }
@@ -870,6 +1235,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("articleDate").value = "";
 
         $("formTitle").textContent = "Nueva publicación";
+
+        resetRichEditor();
 
         resetImageSelection();
     }
@@ -937,7 +1304,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         $("articleAuthor").value =
             article.author || "Redacción YŌRŌ";
 
-        $("articleContent").value = article.content;
+        loadRichContent(article);
 
         $("articleFeatured").checked = article.featured;
 
@@ -964,9 +1331,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (!editor || savingArticle) return;
 
+        syncRichEditor();
+
         const id = $("articleId").value;
         const title = $("articleTitle").value.trim();
         const content = $("articleContent").value.trim();
+
+        const contentHTML = sanitizeHTML(
+            $("articleContentHTML").value
+        );
+
         const status = $("articleStatus").value;
         const date = $("articleDate").value;
 
@@ -1046,6 +1420,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             content,
 
+            content_html: contentHTML || null,
+
             category: $("articleCategory").value,
 
             role_type: $("articleRoleType").value,
@@ -1067,8 +1443,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         setSaving(true);
 
         try {
-
-            // Subir fotografía antes de guardar la noticia.
 
             article.image_url = await uploadArticleImage();
 
