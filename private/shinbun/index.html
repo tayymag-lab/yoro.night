@@ -2034,6 +2034,164 @@ button.news-read{
 
 }
 
+/* ═══════════════════════════════════════
+   YŌRŌ SHINBUN — 読込
+   PANTALLA DE CARGA EDITORIAL
+   ═══════════════════════════════════════ */
+
+.shinbun-loading{
+
+    min-height:350px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    border:1px solid var(--line);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(181,154,104,.035),
+            transparent 65%
+        );
+
+}
+
+.loading-jp{
+
+    color:var(--gold);
+
+    font-family:"Noto Serif JP",serif;
+
+    font-size:2.8rem;
+
+    font-weight:400;
+
+    letter-spacing:10px;
+
+    animation:shinbunLoading 2s ease-in-out infinite;
+
+}
+
+.loading-divider{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    width:140px;
+
+    margin:25px auto;
+
+}
+
+.loading-divider span{
+
+    flex:1;
+
+    height:1px;
+
+    background:var(--line);
+
+}
+
+.loading-divider b{
+
+    color:var(--gold);
+
+    font-size:.45rem;
+
+    font-weight:400;
+
+}
+
+.loading-title{
+
+    color:var(--muted);
+
+    font-family:"Noto Serif JP",serif;
+
+    font-size:.58rem;
+
+    letter-spacing:4px;
+
+}
+
+.loading-subtitle{
+
+    margin-top:12px;
+
+    color:#817970;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:1rem;
+
+    font-style:italic;
+
+}
+
+@keyframes shinbunLoading{
+
+    0%,100%{
+
+        opacity:.35;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .shinbun-loading{
+
+        min-height:300px;
+
+    }
+
+    .loading-jp{
+
+        font-size:2.3rem;
+
+    }
+
+    .loading-title{
+
+        font-size:.5rem;
+
+        letter-spacing:3px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .loading-jp{
+
+        animation:none;
+
+    }
+
+}
+
     
 </style>
 
