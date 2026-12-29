@@ -5,18 +5,7 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-   const db = [
-    typeof yoroDB !== "undefined" ? yoroDB : null,
-    window.yoroDB,
-    typeof supabaseClient !== "undefined" ? supabaseClient : null,
-    window.supabaseClient,
-    window.shinbunSupabase,
-    window.sb
-].find(client =>
-    client &&
-    typeof client.from === "function" &&
-    client.auth
-);
+   const db = window.shinbunDB;
 
     const $ = id => document.getElementById(id);
 
@@ -191,25 +180,36 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function updateStats() {
 
-        const stats = {
-            totalArticles: articles.length,
-            publishedArticles: articles.filter(
-                a => a.status === "published"
-            ).length,
-            draftArticles: articles.filter(
-                a => a.status === "draft"
-            ).length,
-            archivedArticles: articles.filter(
-                a => a.status === "archived"
-            ).length,
-            scheduledArticles: articles.filter(
-                a => a.status === "scheduled"
-            ).length
-        };
+    const stats = {
 
-        Object.entries(stats).forEach(([id, value]) => {
-            if ($(id)) $(id).textContent = value;
-        });
+        countPublished: articles.filter(
+            a => a.status === "published"
+        ).length,
+
+        countDrafts: articles.filter(
+            a => a.status === "draft"
+        ).length,
+
+        countScheduled: articles.filter(
+            a => a.status === "scheduled"
+        ).length,
+
+        countArchived: articles.filter(
+            a => a.status === "archived"
+        ).length
+
+    };
+
+    Object.entries(stats).forEach(([id, value]) => {
+
+        if ($(id)) {
+
+            $(id).textContent = value;
+
+        }
+
+    });
+
     }
 
     /* ======================================
