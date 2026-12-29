@@ -1,0 +1,431 @@
+/* ═══════════════════════════════════════
+   YŌRŌ SHINBUN — 執筆
+   ESTILO EDITORIAL ENRIQUECIDO
+   VERSIÓN 1
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content{
+
+    color:#aaa19a;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:1.15rem;
+
+    line-height:1.8;
+
+    overflow-wrap:anywhere;
+
+    min-width:0;
+
+}
+
+
+/* ═══════════════════════════════════════
+   PÁRRAFOS
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content p{
+
+    margin:0 0 18px;
+
+    min-height:1em;
+
+    line-height:1.8;
+
+}
+
+.shinbun-rich-content > :last-child{
+
+    margin-bottom:0;
+
+}
+
+.shinbun-rich-content .rich-plain-paragraph{
+
+    white-space:pre-wrap;
+
+}
+
+
+/* ═══════════════════════════════════════
+   FORMATOS DE TEXTO
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content strong,
+
+.shinbun-rich-content b{
+
+    color:var(--text,#e8e0d4);
+
+    font-weight:700;
+
+}
+
+.shinbun-rich-content em,
+
+.shinbun-rich-content i{
+
+    font-style:italic;
+
+}
+
+.shinbun-rich-content u{
+
+    text-decoration:underline;
+
+    text-decoration-color:
+        var(--gold,#b59a68);
+
+    text-underline-offset:4px;
+
+}
+
+.shinbun-rich-content s,
+
+.shinbun-rich-content strike{
+
+    text-decoration:line-through;
+
+    opacity:.75;
+
+}
+
+
+/* ═══════════════════════════════════════
+   ENCABEZADOS EDITORIALES
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content h2{
+
+    margin:32px 0 17px;
+
+    color:var(--gold,#b59a68);
+
+    font-family:"Playfair Display",serif;
+
+    font-size:clamp(1.55rem,4vw,2rem);
+
+    font-weight:500;
+
+    line-height:1.3;
+
+    letter-spacing:.5px;
+
+}
+
+.shinbun-rich-content h3{
+
+    margin:26px 0 13px;
+
+    color:var(--text,#e8e0d4);
+
+    font-family:"Playfair Display",serif;
+
+    font-size:1.4rem;
+
+    font-weight:500;
+
+    line-height:1.4;
+
+}
+
+.shinbun-rich-content > h2:first-child,
+
+.shinbun-rich-content > h3:first-child{
+
+    margin-top:0;
+
+}
+
+
+/* ═══════════════════════════════════════
+   ALINEACIÓN
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content .ql-align-center{
+
+    text-align:center;
+
+}
+
+.shinbun-rich-content .ql-align-right{
+
+    text-align:right;
+
+}
+
+.shinbun-rich-content .ql-align-justify{
+
+    text-align:justify;
+
+}
+
+
+/* ═══════════════════════════════════════
+   CITAS EDITORIALES
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content blockquote{
+
+    position:relative;
+
+    margin:28px 0;
+
+    padding:20px 24px;
+
+    border-left:2px solid
+        var(--red-light,#a6424b);
+
+    background:
+
+        linear-gradient(
+
+            to right,
+
+            rgba(125,32,41,.10),
+
+            rgba(125,32,41,.025)
+
+        );
+
+    color:var(--gold,#b59a68);
+
+    font-size:1.25rem;
+
+    font-style:italic;
+
+    line-height:1.7;
+
+}
+
+.shinbun-rich-content blockquote p{
+
+    margin-bottom:10px;
+
+}
+
+.shinbun-rich-content blockquote p:last-child{
+
+    margin-bottom:0;
+
+}
+
+
+/* ═══════════════════════════════════════
+   SEPARADORES
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content hr{
+
+    position:relative;
+
+    width:75%;
+
+    height:1px;
+
+    margin:38px auto;
+
+    border:0;
+
+    overflow:visible;
+
+    background:
+
+        linear-gradient(
+
+            to right,
+
+            transparent,
+
+            var(--gold,#b59a68),
+
+            transparent
+
+        );
+
+}
+
+.shinbun-rich-content hr::after{
+
+    content:"◆";
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    padding:0 12px;
+
+    background:#0d0c0d;
+
+    color:var(--gold,#b59a68);
+
+    font-size:.48rem;
+
+}
+
+
+/* ═══════════════════════════════════════
+   LISTAS
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content ul,
+
+.shinbun-rich-content ol{
+
+    margin:18px 0 24px;
+
+    padding-left:28px;
+
+    list-style-position:outside;
+
+}
+
+.shinbun-rich-content ul{
+
+    list-style-type:disc;
+
+}
+
+.shinbun-rich-content ol{
+
+    list-style-type:decimal;
+
+}
+
+.shinbun-rich-content li{
+
+    margin-bottom:8px;
+
+    padding-left:4px;
+
+    display:list-item;
+
+}
+
+.shinbun-rich-content li::marker{
+
+    color:var(--gold,#b59a68);
+
+}
+
+.shinbun-rich-content li p{
+
+    margin-bottom:5px;
+
+}
+
+
+/* ═══════════════════════════════════════
+   ENLACES
+   ═══════════════════════════════════════ */
+
+.shinbun-rich-content a{
+
+    color:var(--gold,#b59a68);
+
+    text-decoration:underline;
+
+    text-decoration-thickness:1px;
+
+    text-underline-offset:4px;
+
+    transition:color .25s ease;
+
+}
+
+.shinbun-rich-content a:hover{
+
+    color:var(--text,#e8e0d4);
+
+}
+
+.shinbun-rich-content a:focus-visible{
+
+    outline:1px solid
+        var(--gold,#b59a68);
+
+    outline-offset:4px;
+
+}
+
+
+/* ═══════════════════════════════════════
+   ADAPTACIÓN MÓVIL
+   ═══════════════════════════════════════ */
+
+@media(max-width:700px){
+
+    .shinbun-rich-content{
+
+        font-size:1.08rem;
+
+        line-height:1.75;
+
+    }
+
+    .shinbun-rich-content p{
+
+        margin-bottom:16px;
+
+        line-height:1.75;
+
+    }
+
+    .shinbun-rich-content h2{
+
+        font-size:1.5rem;
+
+        margin:26px 0 15px;
+
+    }
+
+    .shinbun-rich-content h3{
+
+        font-size:1.25rem;
+
+        margin:22px 0 12px;
+
+    }
+
+    .shinbun-rich-content blockquote{
+
+        margin:22px 0;
+
+        padding:15px 18px;
+
+        font-size:1.15rem;
+
+    }
+
+    .shinbun-rich-content hr{
+
+        width:85%;
+
+        margin:30px auto;
+
+    }
+
+    .shinbun-rich-content ul,
+
+    .shinbun-rich-content ol{
+
+        padding-left:23px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    .shinbun-rich-content a{
+
+        transition:none;
+
+    }
+
+}
