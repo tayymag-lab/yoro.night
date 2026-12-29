@@ -109,8 +109,10 @@ async function loadShinbun(){
         const message =
             document.createElement("p");
 
-        message.textContent =
-            "No se pudieron cargar las publicaciones.";
+message.textContent =
+    "ERROR SHINBUN: " +
+    (error.message || String(error)) +
+    (error.code ? " | Código: " + error.code : "");
 
         message.style.textAlign = "center";
         message.style.padding = "20px";
