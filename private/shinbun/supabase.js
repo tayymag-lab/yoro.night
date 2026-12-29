@@ -3,17 +3,31 @@
    CONEXIÓN CON SUPABASE
    ========================================== */
 
-const SHINBUN_SUPABASE_URL =
-    "https://wzhdxfzsgiyxhqshojtj.supabase.co";
+(function () {
 
-const SHINBUN_SUPABASE_KEY =
-    "sb_publishable_MfKVcVjF6cmiG-l46kAALg_1JVhJ2RT";
+    const SUPABASE_URL =
+        "https://wzhdxfzsgiyxhqshojtj.supabase.co";
 
+    const SUPABASE_KEY =
+        "sb_publishable_MfKVcVjF6cmiG-l46kAALg_1JVhJ2RT";
 
-window.shinbunDB = window.supabase.createClient(
+    if (!window.supabase) {
 
-    SHINBUN_SUPABASE_URL,
+        console.error(
+            "SHINBUN: La librería Supabase no está cargada."
+        );
 
-    SHINBUN_SUPABASE_KEY
+        return;
 
-);
+    }
+
+    window.shinbunDB = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    console.log(
+        "SHINBUN: Supabase conectado correctamente."
+    );
+
+})();
