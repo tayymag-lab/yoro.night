@@ -1,7 +1,8 @@
+
 /* ==========================================
    YŌRŌ SHINBUN — 夜報
    SISTEMA DINÁMICO DE PUBLICACIONES
-   VERSIÓN 4 — FOTOGRAFÍAS EDITORIALES
+   VERSIÓN 5 — CONTENIDO ENRIQUECIDO
    ========================================== */
 
 const SHINBUN_CATEGORIES = {
@@ -74,7 +75,9 @@ function shinbunEscape(value){
     element.textContent = String(value ?? "");
 
     return element.innerHTML
+
         .replace(/"/g, "&quot;")
+
         .replace(/'/g, "&#39;");
 
 }
@@ -93,7 +96,9 @@ function shinbunSafeImage(value){
         const url = new URL(value);
 
         return url.protocol === "https:"
+
             ? url.href
+
             : "";
 
     }catch{
@@ -116,11 +121,15 @@ function createShinbunImage(article, type = "card"){
     if(!url) return "";
 
     const imageClass = type === "featured"
+
         ? "featured-news-image"
+
         : "recent-news-image";
 
     const loading = type === "featured"
+
         ? "eager"
+
         : "lazy";
 
     return `
@@ -149,17 +158,23 @@ function createShinbunImage(article, type = "card"){
 function protectShinbunImages(container){
 
     container
+
         .querySelectorAll(".shinbun-photo img")
+
         .forEach(image => {
 
             function removeBrokenImage(){
 
                 const figure =
+
                     image.closest(".shinbun-photo");
 
                 const article =
+
                     image.closest(
+
                         ".featured-news, .recent-news-card"
+
                     );
 
                 if(figure){
@@ -177,14 +192,21 @@ function protectShinbunImages(container){
             }
 
             image.addEventListener(
+
                 "error",
+
                 removeBrokenImage,
+
                 { once: true }
+
             );
 
             if(
+
                 image.complete &&
+
                 image.naturalWidth === 0
+
             ){
 
                 removeBrokenImage();
@@ -207,22 +229,35 @@ async function loadShinbun(){
         if(!window.shinbunDB){
 
             throw new Error(
+
                 "No se encontró la conexión con Supabase."
+
             );
 
         }
 
         const { data, error } =
+
             await window.shinbunDB
+
                 .from("shinbun_articles")
+
                 .select("*")
+
                 .eq("status", "published")
+
                 .lte(
+
                     "published_at",
+
                     new Date().toISOString()
+
                 )
+
                 .order("published_at", {
+
                     ascending: false
+
                 });
 
         if(error) throw error;
@@ -234,15 +269,21 @@ async function loadShinbun(){
     }catch(error){
 
         console.error(
+
             "SHINBUN — Error:",
+
             error
+
         );
 
         const message =
+
             document.createElement("p");
 
         message.textContent =
+
             "No se pudieron cargar las publicaciones. " +
+
             "Intentá actualizar la página.";
 
         message.style.textAlign = "center";
@@ -252,7 +293,9 @@ async function loadShinbun(){
         message.style.color = "var(--muted)";
 
         document
+
             .querySelector(".shinbun-main")
+
             .prepend(message);
 
     }
@@ -267,6 +310,7 @@ async function loadShinbun(){
 function createShinbunCard(article, index){
 
     const hasImage =
+
         Boolean(shinbunSafeImage(article.image_url));
 
     return `
@@ -279,7 +323,9 @@ function createShinbunCard(article, index){
                 <span class="recent-news-category">
 
                     ${shinbunEscape(article.role_type)}
+
                     ·
+
                     ${shinbunEscape(
                         article.category.toUpperCase()
                     )}
@@ -347,6 +393,7 @@ function createShinbunCard(article, index){
 function createShinbunFeatured(article){
 
     const hasImage =
+
         Boolean(shinbunSafeImage(article.image_url));
 
     return `
@@ -363,6 +410,7 @@ function createShinbunFeatured(article){
                     <span>◆</span>
 
                     ${shinbunEscape(article.role_type)}
+
                     · ACTUALIDAD
 
                     <span>◆</span>
@@ -434,9 +482,11 @@ function createShinbunFeatured(article){
 function renderShinbun(){
 
     Object.entries(SHINBUN_CATEGORIES)
+
         .forEach(([category, config]) => {
 
         const section =
+
             document.getElementById(category);
 
         if(!section) return;
@@ -540,6 +590,51 @@ function renderShinbun(){
 
 
 /* ==========================================
+   MOSTRAR CONTENIDO EDITORIAL
+   ========================================== */
+
+function renderShinbunContent(container, article){
+
+    if(window.ShinbunRichContent){
+
+        window.ShinbunRichContent.render(
+
+            container,
+
+            article
+
+        );
+
+        return;
+
+    }
+
+    /* ALTERNATIVA SI NO CARGA RICH-CONTENT.JS */
+
+    String(article.content || "")
+
+        .split(/\n\s*\n/)
+
+        .filter(Boolean)
+
+        .forEach(paragraph => {
+
+            const p =
+
+                document.createElement("p");
+
+            p.textContent = paragraph;
+
+            p.style.whiteSpace = "pre-wrap";
+
+            container.appendChild(p);
+
+        });
+
+}
+
+
+/* ==========================================
    ABRIR PUBLICACIÓN COMPLETA
    ========================================== */
 
@@ -554,29 +649,40 @@ function openShinbunArticle(id){
     if(!article) return;
 
     document.getElementById(
+
         "modalCategory"
+
     ).textContent =
 
         article.role_type +
+
         " · " +
+
         article.category.toUpperCase();
 
 
     document.getElementById(
+
         "modalTitle"
+
     ).textContent = article.title;
 
 
     document.getElementById(
+
         "modalDate"
+
     ).textContent =
 
         shinbunDate(article.published_at) +
+
         " · " +
+
         (article.author || "Redacción YŌRŌ");
 
 
     const body =
+
         document.getElementById("modalBody");
 
     body.replaceChildren();
@@ -587,6 +693,7 @@ function openShinbunArticle(id){
     if(article.subtitle){
 
         const subtitle =
+
             document.createElement("p");
 
         subtitle.className = "news-modal-lead";
@@ -601,17 +708,21 @@ function openShinbunArticle(id){
     /* FOTOGRAFÍA COMPLETA */
 
     const imageURL =
+
         shinbunSafeImage(article.image_url);
 
     if(imageURL){
 
         const figure =
+
             document.createElement("figure");
 
         figure.className =
+
             "news-modal-image shinbun-photo";
 
         const image =
+
             document.createElement("img");
 
         image.alt = article.title;
@@ -635,34 +746,29 @@ function openShinbunArticle(id){
     }
 
 
-    /* CONTENIDO DE LA PUBLICACIÓN */
+    /* CONTENIDO ENRIQUECIDO */
 
-    String(article.content || "")
-        .split(/\n\s*\n/)
-        .filter(Boolean)
-        .forEach(paragraph => {
+    renderShinbunContent(
 
-            const p =
-                document.createElement("p");
+        body,
 
-            p.textContent = paragraph;
+        article
 
-            p.style.whiteSpace = "pre-wrap";
-
-            body.appendChild(p);
-
-        });
+    );
 
 
     /* MOSTRAR VENTANA */
 
     document.getElementById(
+
         "newsModal"
+
     ).classList.add("active");
 
     document.body.style.overflow = "hidden";
 
     const modalBox =
+
         document.querySelector(".news-modal-box");
 
     if(modalBox){
@@ -681,12 +787,15 @@ function openShinbunArticle(id){
 document.addEventListener("click", event => {
 
     const button =
+
         event.target.closest("[data-shinbun-id]");
 
     if(button){
 
         openShinbunArticle(
+
             button.dataset.shinbunId
+
         );
 
         return;
@@ -694,17 +803,21 @@ document.addEventListener("click", event => {
     }
 
     const featured =
+
         event.target.closest(".featured-news");
 
     if(featured){
 
         const readButton =
+
             featured.querySelector("[data-shinbun-id]");
 
         if(readButton){
 
             openShinbunArticle(
+
                 readButton.dataset.shinbunId
+
             );
 
         }
@@ -715,12 +828,15 @@ document.addEventListener("click", event => {
 
 
 document.querySelectorAll(".shinbun-nav-item")
+
     .forEach(item => {
 
         item.addEventListener("click", () => {
 
             document
+
                 .querySelectorAll(".shinbun-nav-item")
+
                 .forEach(link => {
 
                     link.classList.remove("active");
