@@ -9,7 +9,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="./redaccion.css">
+<link rel="stylesheet" href="./redaccion.css?v=2">
 
 </head>
 
@@ -200,13 +200,116 @@
                     required
                 ></textarea>
 
-                <label for="articleImage">URL de imagen</label>
+                <!-- ======================================
+     FOTOGRAFÍA EDITORIAL
+     ====================================== -->
 
-                <input
-                    type="url"
-                    id="articleImage"
-                    placeholder="https://..."
-                >
+<section class="image-editor">
+
+    <div class="image-editor-heading">
+
+        <span>写真 · IMAGE</span>
+
+        <h3>Fotografía de la publicación</h3>
+
+    </div>
+
+    <label
+        for="articleImageFile"
+        class="image-upload-area"
+    >
+
+        <span class="upload-symbol">＋</span>
+
+        <strong>SELECCIONAR FOTOGRAFÍA</strong>
+
+        <small>JPG · PNG · WEBP</small>
+
+        <small>Tamaño máximo: 5 MB</small>
+
+    </label>
+
+    <input
+        type="file"
+        id="articleImageFile"
+        accept="image/jpeg,image/png,image/webp"
+        class="image-file-input"
+    >
+
+    <div id="imagePreviewPanel" hidden>
+
+        <div class="image-preview-heading">
+            VISTA PREVIA · 写真
+        </div>
+
+        <img
+            id="imagePreview"
+            alt="Vista previa de la fotografía"
+        >
+
+        <p
+            id="imageFileName"
+            class="muted"
+        ></p>
+
+        <div class="image-actions">
+
+            <button
+                type="button"
+                id="changeImage"
+            >
+                CAMBIAR IMAGEN
+            </button>
+
+            <button
+                type="button"
+                id="removeImage"
+            >
+                QUITAR IMAGEN
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="image-separator">
+
+        <span>O UTILIZAR UNA URL</span>
+
+    </div>
+
+    <label for="articleImage">
+        URL externa de imagen
+    </label>
+
+    <input
+        type="url"
+        id="articleImage"
+        placeholder="https://..."
+    >
+
+    <p class="muted">
+
+        La fotografía seleccionada se subirá
+        automáticamente al guardar la publicación.
+
+    </p>
+
+    <div id="imageUploadProgress" hidden>
+
+        <div class="upload-progress-track">
+
+            <div class="upload-progress-bar"></div>
+
+        </div>
+
+        <p id="imageUploadText" role="status">
+            Subiendo fotografía...
+        </p>
+
+    </div>
+
+</section>
 
                 <label class="check-label">
 
@@ -304,7 +407,7 @@
 
 <script src="./supabase.js?v=3"></script>
 
-<script src="./redaccion.js?v=6"></script>
+<script src="./redaccion.js?v=7"></script>
 
 </body>
 </html>
